@@ -1,0 +1,54 @@
+/* Figma project decks */
+.work .thumb {
+  aspect-ratio: 16/9;
+  object-fit: contain;
+}
+.work,
+.project {
+  word-break: keep-all;
+}
+.caption h2,
+.project-name h1 {
+  line-height: 1.22;
+  text-wrap: balance;
+}
+.caption span {
+  flex: none;
+}
+.project-name h1 {
+  font-size: var(--type-title);
+  letter-spacing: -0.045em;
+}
+.work .summary,
+.project-name p,
+.facts dd {
+  line-height: var(--leading-body);
+}
+.work .summary {
+  color: #484848;
+  font-size: var(--type-summary);
+}
+.project-name p {
+  max-width: 42em;
+}
+.project .gallery {
+  grid-template-columns: 1fr;
+}
+.gallery-image {
+  aspect-ratio: 16/9;
+  object-fit: contain;
+}
+.navigation .contact {
+  color: var(--nav-muted);
+}
+.navigation .contact:hover {
+  color: var(--active);
+}
+.navigation .contact-dialog {
+  white-space: normal;
+  font: 400 1rem/1.4 var(--font);
+}
+
+.work {
+  scroll-margin-top: 150px;
+}

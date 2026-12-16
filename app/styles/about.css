@@ -1,0 +1,185 @@
+/* About */
+.about {
+  --index-top: calc(var(--header-height) + 24px);
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  column-gap: var(--column-gap);
+  row-gap: clamp(32px, 2.86vw, 55px);
+  align-items: start;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  padding: clamp(40px, 3.75vw, 72px) var(--gutter) 0;
+}
+.about-content {
+  grid-area: 2 / 8 / 3 / -1;
+  min-width: 0;
+}
+.bio {
+  grid-area: 1 / 8 / 2 / -1;
+}
+.bio h1 {
+  font: inherit;
+  letter-spacing: inherit;
+}
+.bio-index {
+  grid-area: 2 / 2 / 3 / 8;
+  padding-top: 7px;
+  position: sticky;
+  top: var(--index-top);
+  max-height: calc(100dvh - var(--index-top) - 12px);
+  overflow: auto;
+  display: grid;
+  justify-items: start;
+  gap: clamp(10px, 1.04vw, 20px);
+  font-size: clamp(16px, 1.5625vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #777;
+}
+.bio-index a[aria-current] {
+  color: var(--active);
+}
+.bio-index a:focus-visible {
+  outline-offset: -1px;
+}
+.portrait {
+  grid-area: 1 / 2 / 2 / 5;
+  transform: translateX(clamp(-11px, -0.573vw, -5px));
+  aspect-ratio: 284 / 348.25;
+  object-fit: cover;
+  object-position: center 67.6%;
+  border-radius: clamp(6px, 0.52vw, 10px);
+}
+.intro {
+  padding-top: 0.365vw;
+  font-size: clamp(16px, 1.25vw, 24px);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #929292;
+}
+.statement {
+  margin-top: clamp(16px, 1.25vw, 24px);
+  font:
+    500 clamp(21px, 2.08333vw, 40px)/1.4 Pretendard,
+    "Apple SD Gothic Neo",
+    sans-serif;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.resume {
+  border-top: 1px solid var(--rule);
+  padding-block: clamp(24px, 2vw, 32px) clamp(36px, 4vw, 60px);
+  scroll-margin-top: var(--index-top);
+}
+.resume:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.resume:last-child {
+  min-height: calc(100svh - var(--index-top));
+}
+.resume h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.entries {
+  font-family: Pretendard, "Apple SD Gothic Neo", sans-serif;
+}
+.about-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px 24px;
+  align-items: baseline;
+}
+.about-entry > div {
+  max-width: 682px;
+}
+.about-facts .about-entry {
+  grid-template-columns: 22% 1fr;
+}
+.about-entry + .about-entry {
+  margin-top: var(--space-24);
+  padding-top: var(--space-24);
+  border-top: 1px solid #eee;
+}
+.about-entry h3 {
+  font-size: clamp(1.1rem, 1.35vw, 1.35rem);
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  margin-bottom: 6px;
+}
+.about-entry p + p {
+  margin-top: 6px;
+}
+.about-entry p,
+.about-entry dd {
+  max-width: 62ch;
+}
+.about-fact-detail {
+  display: block;
+}
+.about-meta,
+.about-fact-detail {
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1000px) {
+  .statement br {
+    display: none;
+  }
+  .about-entry,
+  .about-facts .about-entry {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 680px) {
+  .about {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+    row-gap: 0;
+    padding-top: 24px;
+    --index-top: calc(var(--header-height) + 56px);
+  }
+  .about-content {
+    grid-area: 4 / 1;
+  }
+  .bio {
+    grid-area: 2 / 1;
+    margin: 20px 0 24px;
+  }
+  .portrait {
+    grid-area: 1 / 1;
+    width: min(40%, 160px);
+    transform: none;
+  }
+  .bio-index {
+    grid-area: 3 / 1;
+    padding: 0;
+    margin-bottom: 20px;
+    top: var(--header-height);
+    z-index: 1;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    height: 48px;
+    background: var(--paper);
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+  .bio-index a {
+    padding-block: 10px;
+  }
+  .intro {
+    padding: 0;
+  }
+  .statement {
+    font-size: clamp(21px, 5.4vw, 28px);
+    margin-top: 12px;
+  }
+}

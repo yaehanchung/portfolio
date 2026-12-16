@@ -13,4 +13,26 @@
   --gutter: clamp(24px, 3.125vw, 60px);
   --column-gap: clamp(12px, 1.041667vw, 20px);
   --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --type-nav: 20px;
+  --type-filter: 18px;
+  --type-title: clamp(32px, 4vw, 76px);
+  --type-section: clamp(1.6rem, 2.5vw, 3rem);
+  --type-card: clamp(1.2rem, 1.55vw, 1.85rem);
+  --type-meta: clamp(0.875rem, 1vw, 1.125rem);
+  --type-summary: 15px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --nav-muted: #767676;
+  --nav-glass: #ffffff1a;
+  --nav-blur: blur(5px);
+  --radius-media: 12px;
+  --active: #000;
+  --leading-body: 1.65;
+  --motion-drift: 14s;
 }
