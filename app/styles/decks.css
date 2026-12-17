@@ -1,6 +1,6 @@
 /* Figma project decks */
 .work .thumb {
-  aspect-ratio: 16/9;
+  aspect-ratio: var(--ratio-slide);
   object-fit: contain;
 }
 .work,
@@ -9,7 +9,7 @@
 }
 .caption h2,
 .project-name h1 {
-  line-height: 1.22;
+  line-height: var(--leading-title);
   text-wrap: balance;
 }
 .caption span {
@@ -25,7 +25,7 @@
   line-height: var(--leading-body);
 }
 .work .summary {
-  color: #484848;
+  color: var(--summary-ink);
   font-size: var(--type-summary);
 }
 .project-name p {
@@ -35,7 +35,7 @@
   grid-template-columns: 1fr;
 }
 .gallery-image {
-  aspect-ratio: 16/9;
+  aspect-ratio: var(--ratio-slide);
   object-fit: contain;
 }
 .navigation .contact {

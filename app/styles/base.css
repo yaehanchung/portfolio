@@ -196,7 +196,7 @@ video {
   padding-bottom: var(--header-height);
 }
 .home h1 {
-  font: 600 min(21vw, 42svh)/1.15 var(--font);
+  font: 600 var(--type-display)/1.15 var(--font);
   letter-spacing: -0.047em;
   padding: 0 0.12em 0 0.073em;
   background:
@@ -239,5 +239,14 @@ video {
   .home h1 {
     background: none;
     color: CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .navigation > .text-button,
+  .wordmark span,
+  .filters a,
+  .bio-index a {
+    transition: color var(--motion-feedback) ease-out;
   }
 }

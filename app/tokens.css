@@ -35,4 +35,17 @@
   --active: #000;
   --leading-body: 1.65;
   --motion-drift: 14s;
+  --font-ko: Pretendard, "Apple SD Gothic Neo", sans-serif;
+  --type-display: min(21vw, 42svh);
+  --type-statement: clamp(21px, 2.08333vw, 40px);
+  --type-index: clamp(16px, 1.5625vw, 30px);
+  --leading-title: 1.22;
+  --summary-ink: #484848;
+  --ratio-slide: 16 / 9;
+  --motion-feedback: 160ms;
+}
+@media (max-width: 680px) {
+  :root {
+    --type-statement: clamp(21px, 5.4vw, 28px);
+  }
 }

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Yaehan Chung · Design system</title>
+  <link rel="stylesheet" href="../app/tokens.css" />
+  <link rel="stylesheet" href="../app/globals.css" />
+  <style>
+    body {
+      margin: 32px var(--gutter) 100px;
+    }
+    header,
+    section {
+      display: grid;
+      grid-template-columns: 1fr 3fr;
+      gap: var(--column-gap);
+      padding: 32px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    header {
+      align-items: end;
+    }
+    small,
+    output {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    h1 {
+      font-size: clamp(40px, 6vw, 100px);
+    }
+    .samples {
+      display: grid;
+      gap: 20px;
+      min-width: 0;
+    }
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+      gap: 12px;
+    }
+    i {
+      display: block;
+      height: 84px;
+      border-radius: var(--radius-media);
+      margin-bottom: 8px;
+    }
+    .page-grid i {
+      background: var(--surface);
+    }
+    .filters {
+      grid-column: auto;
+      flex-wrap: wrap;
+    }
+    .work {
+      max-width: 560px;
+    }
+    @media (max-width: 680px) {
+      header,
+      section {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <header>
+    <span>yaehanchung Portfolio</span>
+    <h1>Design system</h1>
+  </header>
+  <section>
+    <small>01 / Typography</small>
+    <div class="samples" id="type"></div>
+  </section>
+  <section>
+    <small>02 / Color</small>
+    <div class="palette"></div>
+  </section>
+  <section>
+    <small>03 / Grid</small>
+    <div>
+      <div class="page-grid"></div>
+      <output id="measure"></output>
+    </div>
+  </section>
+  <section>
+    <small>04 / Navigation</small>
+    <div class="samples">
+      <nav class="filters">
+        <a href="#all" aria-current="page">All</a><a href="#ux">UX design</a
+        ><a href="#ai">AI design</a><a href="#motion">Motion</a
+        ><a href="#graphic">Graphic</a><a href="#arts">Arts</a>
+      </nav>
+      <small
+        >선택과 호버는 검정으로 표시합니다. Tab 키로 포커스를 확인하세요.</small
+      >
+    </div>
+  </section>
+  <section>
+    <small>05 / Project card</small>
+    <article class="work">
+      <img
+        class="thumb"
+        src="../public/slides/1.png"
+        alt="당근스토어 탐색 경험 개선"
+      />
+      <div class="caption">
+        <h2>당근스토어 탐색 경험 개선</h2>
+        <span>2026</span>
+      </div>
+      <p class="category">UX design</p>
+      <p class="summary">16:9 원본 비율과 12px 모서리를 유지합니다.</p>
+    </article>
+  </section>
+  <script>
+    const $ = (s) => document.querySelector(s);
+    for (const [key, label] of Object.entries({
+      title: "Portfolio",
+      section: "Selected works",
+      statement: "현장의 목소리를 직접 듣고",
+      card: "NAVIS",
+      nav: "About　Works　Contact",
+      filter: "UX design",
+      summary: "정예한의 디자인 포트폴리오",
+    })) {
+      const el = document.createElement("div");
+      el.innerHTML =
+        '<small></small><p style="font-size:var(--type-' +
+        key +
+        ");font-weight:" +
+        (["nav", "filter", "summary"].includes(key) ? 400 : 500) +
+        '">' +
+        label +
+        "</p>";
+      $("#type").append(el);
+      el.dataset.token = key;
+    }
+    for (const name of [
+      "active",
+      "ink",
+      "summary-ink",
+      "muted",
+      "nav-muted",
+      "focus",
+      "surface",
+    ]) {
+      const color = getComputedStyle(document.documentElement).getPropertyValue(
+        "--" + name,
+      );
+      $(".palette").insertAdjacentHTML(
+        "beforeend",
+        '<div><i style="background:' +
+          color +
+          '"></i>' +
+          name +
+          "<br><small>" +
+          color +
+          "</small></div>",
+      );
+    }
+    function update() {
+      for (const el of document.querySelectorAll("[data-token]"))
+        el.firstChild.textContent =
+          el.dataset.token + " · " + getComputedStyle(el.lastChild).fontSize;
+      const grid = $(".page-grid");
+      grid.innerHTML = "<i></i>".repeat(innerWidth <= 680 ? 1 : 12);
+      $("#measure").textContent =
+        innerWidth +
+        "px · " +
+        grid.children.length +
+        " columns · gap " +
+        getComputedStyle(grid).columnGap +
+        " · margin " +
+        getComputedStyle(document.body).marginLeft;
+    }
+    update();
+    addEventListener("resize", update);
+    $(".filters").onclick = (e) => {
+      if (e.target.tagName === "A") {
+        e.preventDefault();
+        $(".filters [aria-current]").removeAttribute("aria-current");
+        e.target.setAttribute("aria-current", "page");
+      }
+    };
+  </script>
+</html>
