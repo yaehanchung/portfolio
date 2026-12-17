@@ -21,3 +21,10 @@ Node.js 24에서 처음에는 `npm ci`, 이후에는 `npm run dev`로 실행합�
 ## GitHub Pages
 
 공개 가능한 자료만 public 폴더에 둡니다. 저장소 Settings → Pages → Source에서 GitHub Actions를 선택합니다. main 푸시 또는 Actions의 Portfolio Pages 수동 실행으로 배포합니다. 워크플로가 Pages의 경로를 가져와 빌드하고 out만 게시합니다. 별도 서버나 관리자 업로드 기능은 없습니다.
+
+## 디자인 작업과 배포
+
+- 평소에는 `codex/develop`에서 작업하고 검증한 변경을 로컬 커밋으로 저장합니다. 별도 요청이 있을 때만 원격에 올립니다.
+- 공개 요청 시 main과의 차이를 검토하고 빌드와 테스트를 통과한 변경만 main으로 병합합니다. main을 원격에 올린 뒤 Pages 성공 여부와 공개 URL을 확인합니다.
+- 배포 후 codex/develop으로 돌아와 main의 변경 사항을 반영합니다. 수동 배포도 main에서만 실행합니다.
+- 디자인 기준은 [스타일 가이드](design/index.html)에서 확인합니다. 로컬에서 이 파일을 브라우저로 열면 앱의 CSS를 그대로 불러옵니다.
