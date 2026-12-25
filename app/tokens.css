@@ -47,6 +47,7 @@
   --summary-ink: #484848;
   --ratio-slide: 16 / 9;
   --motion-feedback: 160ms;
+  --motion-wall: 90s;
 }
 @media (max-width: 1279px) {
   :root {
