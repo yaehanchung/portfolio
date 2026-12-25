@@ -37,7 +37,17 @@ export default function Home() {
         <div className="signature">
           <img src={asset("signature-light.png")} alt="Behart" />
         </div>
-        <p className="footer-name">YAEHANCHUNG</p>
+        {/* textLength keeps the Figma width when SF Pro is not available. */}
+        <svg
+          className="footer-name"
+          viewBox="0 0 1789 298"
+          role="img"
+          aria-label="YAEHANCHUNG"
+        >
+          <text y="238" textLength="1789" lengthAdjust="spacingAndGlyphs">
+            YAEHANCHUNG
+          </text>
+        </svg>
         <small>© 2026. yaehanchung Behart. All rights reserved.</small>
       </footer>
     </>

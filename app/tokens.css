@@ -1,6 +1,9 @@
 :root {
+  /* One Figma pixel. The frames are 1920px wide, so from 1280px up the whole
+     composition scales with the window. Narrower windows reflow instead. */
+  --u: calc(100vw / 1920);
   --paper: #ffffff;
-  --header-height: 60px;
+  --header-height: calc(60 * var(--u));
   --ink: #111;
   --muted: #565656;
   --slot: #e6e6e6;
@@ -10,13 +13,13 @@
   --radius-card: 20px;
   --focus: #5a48a2;
   --layout-columns: 12;
-  --gutter: clamp(24px, 5.20833333vw, 100px);
-  --column-gap: 20px;
+  --gutter: max(24px, 5.20833333vw);
+  --column-gap: calc(20 * var(--u));
   --font:
-    "SF Pro Display", "Noto Sans KR", -apple-system, BlinkMacSystemFont,
-    "Apple SD Gothic Neo", sans-serif;
-  --type-nav: 18px;
-  --type-filter: 18px;
+    "SF Pro Display", "Noto Sans KR Hangul", -apple-system, BlinkMacSystemFont,
+    "Inter", "Apple SD Gothic Neo", sans-serif;
+  --type-nav: calc(18 * var(--u));
+  --type-filter: calc(18 * var(--u));
   --type-title: clamp(32px, 4vw, 76px);
   --type-section: clamp(1.6rem, 2.5vw, 3rem);
   --type-card: clamp(1.2rem, 1.55vw, 1.85rem);
@@ -44,6 +47,16 @@
   --summary-ink: #484848;
   --ratio-slide: 16 / 9;
   --motion-feedback: 160ms;
+}
+@media (max-width: 1279px) {
+  :root {
+    --u: 0.77777778px;
+  }
+}
+@media (max-width: 860px) {
+  :root {
+    --u: 1px;
+  }
 }
 @media (max-width: 680px) {
   :root {
