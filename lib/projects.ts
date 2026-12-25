@@ -1,3 +1,4 @@
+import entries from "@/content/works.json";
 import data from "@/content/projects.json";
 import { filters } from "./site";
 export type Media = {
@@ -24,11 +25,21 @@ export function categoryLabel(p: Project) {
     .map((c) => filters.find((f) => f[1] === c)?.[2] ?? c)
     .join(" / ");
 }
+// An index entry can exist before its case study is ready.
+export function workRows(slug: string) {
+  const filter = filters.find(([key]) => key === slug);
+  if (filter && !filter[3]) {
+    return projects
+      .filter((p) => p.categories.includes(filter[1]))
+      .map((p) => entries.find((entry) => entry.id === p.id))
+      .filter((entry) => entry !== undefined);
+  }
+  return entries.filter((entry) => !slug || entry.tags.includes(slug));
+}
 export function selected(slug: string) {
-  const f = filters.find((f) => f[0] === slug);
-  return slug
-    ? projects.filter((p) => p.categories.includes(f?.[1] ?? ""))
-    : projects;
+  return workRows(slug)
+    .map((entry) => projects.find((p) => p.id === entry.id))
+    .filter((p) => p !== undefined);
 }
 export const detail = (id: string, slug = "") =>
   "/project/" + id + "/" + (slug ? "?from=" + slug : "");

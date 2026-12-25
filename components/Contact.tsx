@@ -4,7 +4,13 @@ import { useRouter } from "next/navigation";
 import { useRef, useEffect, useState } from "react";
 import { asset } from "@/lib/site";
 import { followBloom, bindColorBloom } from "@/lib/bloom";
-export default function Contact({ direct }: { direct: boolean }) {
+export default function Contact({
+  direct,
+  ko,
+}: {
+  direct: boolean;
+  ko: boolean;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const router = useRouter();
   const [label, setLabel] = useState("Copy email");
@@ -48,7 +54,7 @@ export default function Contact({ direct }: { direct: boolean }) {
         aria-haspopup="dialog"
         onClick={() => dialog.current?.showModal()}
       >
-        Contact
+        {ko ? "연락처" : "Contact"} <img src={asset("contact.svg")} alt="" />
       </button>
       <dialog
         ref={dialog}

@@ -61,7 +61,7 @@
 .statement {
   margin-top: clamp(16px, 1.25vw, 24px);
   font:
-    500 var(--type-statement)/1.4 var(--font-ko);
+    500 var(--type-statement)/1.4 var(--font);
   color: var(--ink);
   letter-spacing: -0.01em;
 }
@@ -84,9 +84,6 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-.entries {
-  font-family: var(--font-ko);
 }
 .about-entry {
   display: grid;

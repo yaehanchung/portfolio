@@ -1,47 +1,57 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { filters, worksPath } from "@/lib/site";
+import { useState } from "react";
+import { asset } from "@/lib/site";
 import Contact from "./Contact";
+
+const links = [
+  ["works", "Works", "작업"],
+  ["gallery", "Gallery", "갤러리"],
+  ["projects", "Projects", "프로젝트"],
+  ["about", "About", "소개"],
+] as const;
+
 export default function Header() {
-  const path = usePathname();
-  const [, page, slug = ""] = path.split("/");
-  const works = page === "works";
+  const page = usePathname().split("/")[1];
+  const [ko, setKo] = useState(false);
   return (
-    <header className={works ? "site-header works-header" : "site-header"}>
+    <header className="site-header">
       <Link href="/" className="wordmark">
-        yaehanchung <span>Portfolio</span>
+        yaehanchung
+        <span className="signature">
+          <img alt="" src={asset("signature-dark.png")} />
+        </span>
       </Link>
-      {works && (
-        <nav className="filters" aria-label="Filter by category">
-          {filters.map(([key, , label]) => (
-            <Link
-              href={worksPath(key)}
-              key={key}
-              aria-current={key === slug ? "page" : undefined}
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
-      )}
       <nav className="navigation" aria-label="Main navigation">
-        <Link
-          className="text-button"
-          href="/about/"
-          aria-current={page === "about" ? "page" : undefined}
-        >
-          About
-        </Link>
-        <Link
-          className="text-button"
-          href="/works/"
-          aria-current={works || page === "project" ? "page" : undefined}
-        >
-          Works
-        </Link>
-        <Contact direct={page === "contact"} />
+        {links.map(([path, en, kr]) => (
+          <Link
+            key={path}
+            href={"/" + path + "/"}
+            aria-current={
+              page === path || (page === "project" && path === "works")
+                ? "page"
+                : undefined
+            }
+          >
+            {ko ? kr : en}
+          </Link>
+        ))}
       </nav>
+      <div className="header-actions">
+        <label className="nav-language">
+          <select
+            aria-label="Navigation language"
+            value={ko ? "ko" : "en"}
+            onChange={(e) => setKo(e.target.value === "ko")}
+          >
+            <option value="en">ENG</option>
+            <option value="ko">KOR</option>
+          </select>
+          <img src={asset("language.svg")} alt="" />
+        </label>
+        <Contact direct={page === "contact"} ko={ko} />
+      </div>
     </header>
   );
 }

@@ -27,8 +27,19 @@ try {
         ),
         width + route,
       );
+      if (route === "/") {
+        const footer = page.locator(".site-footer");
+        assert((await footer.boundingBox()).y >= page.viewportSize().height);
+        await page.evaluate(() =>
+          window.scrollTo(0, document.body.scrollHeight),
+        );
+        assert((await footer.boundingBox()).y < page.viewportSize().height);
+        assert.equal((await page.locator(".site-header").boundingBox()).y, 0);
+      }
       if (count) assert.equal(await page.locator(".work").count(), count);
       if (route === "/works/") {
+        assert.equal(await page.locator(".work-row").count(), 6);
+        assert.equal(await page.locator(".filters a").count(), 7);
         await page.locator(".contact").click();
         await page.locator("dialog[open]").waitFor();
         assert(
@@ -41,6 +52,38 @@ try {
     }
     console.log(width, "passed");
   }
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  const checkBox = async (selector, expected) => {
+    const box = await page.locator(selector).boundingBox();
+    for (const [key, value] of Object.entries(expected)) {
+      assert(Math.abs(box[key] - value) < 1, selector + " " + key);
+    }
+  };
+  await page.goto(url);
+  await checkBox(".site-footer", { y: 1080, height: 700 });
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await checkBox(".site-footer", { y: 380 });
+  await page.locator(".navigation a").first().click();
+  await page.locator(".work-list").waitFor();
+  await checkBox(".work-preview", {
+    x: 825.1,
+    y: 245.56,
+    width: 419,
+    height: 260,
+  });
+  await checkBox(".work-list", {
+    x: 1321,
+    y: 245.56,
+    width: 499.86,
+    height: 442,
+  });
+  await page.locator("#work-04").hover();
+  await checkBox("#work-04 img", {
+    x: 825.1,
+    y: 245.56,
+    width: 419,
+    height: 260,
+  });
   await page.goto(url + "works/ux/");
   await page.locator(".work").first().click();
   await page.locator(".back").waitFor();

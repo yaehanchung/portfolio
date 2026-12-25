@@ -1,0 +1,44 @@
+[
+  {
+    "id": "04",
+    "title": "한국투자부동산신탁",
+    "subtitle": "웹 아이콘 디자인",
+    "type": "기업 프로젝트",
+    "tags": ["gui"]
+  },
+  {
+    "id": "hop-in",
+    "title": "HOP IN : CAR SNS",
+    "subtitle": "AIDV UX",
+    "type": "LG전자 산학 프로젝트",
+    "tags": ["research"]
+  },
+  {
+    "id": "dots",
+    "title": "DOTS",
+    "subtitle": "외래환자 공간 UX 서비스",
+    "type": "UX 프로젝트",
+    "tags": ["research"]
+  },
+  {
+    "id": "02",
+    "title": "NAVIS AI",
+    "subtitle": "초보 투자자를 위한 AI 주식 정보 서비스",
+    "type": "UX 프로젝트",
+    "tags": ["research", "gui"]
+  },
+  {
+    "id": "03",
+    "title": "로고스 외국어대학교",
+    "subtitle": "대학교 행정 업무 통합 출력 시스템 개발",
+    "type": "AI 프로젝트",
+    "tags": ["ai"]
+  },
+  {
+    "id": "01",
+    "title": "당근스토어 탐색 UX 제안",
+    "subtitle": "사용성 테스트 데이터 기반 UX 솔루션 제안",
+    "type": "UX 프로젝트",
+    "tags": ["research", "gui"]
+  }
+]

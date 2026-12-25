@@ -38,17 +38,6 @@
   aspect-ratio: var(--ratio-slide);
   object-fit: contain;
 }
-.navigation .contact {
-  color: var(--nav-muted);
-}
-.navigation .contact:hover {
-  color: var(--active);
-}
-.navigation .contact-dialog {
-  white-space: normal;
-  font: 400 1rem/1.4 var(--font);
-}
-
 .work {
   scroll-margin-top: 150px;
 }
