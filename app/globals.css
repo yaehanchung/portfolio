@@ -1,3 +1,4 @@
+@import "./styles/hangul.css";
 @import "./styles/base.css";
 @import "./styles/main.css";
 @import "./styles/works.css";
@@ -7,3 +8,4 @@
 @import "./styles/responsive.css";
 @import "./styles/decks.css";
 @import "./styles/index.css";
+@import "./styles/wall.css";

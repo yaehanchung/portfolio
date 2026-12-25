@@ -1,0 +1,93 @@
+/* A tilted wall of project cards in Figma columns 1 to 5, left empty in the frame. */
+.works-page {
+  position: relative;
+  display: flow-root;
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100svh - var(--header-height));
+}
+.work-wall {
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto 0 0;
+  width: calc(765 * var(--u));
+  max-height: calc(1300 * var(--u));
+  overflow: hidden;
+  contain: strict;
+  perspective: calc(2200 * var(--u));
+}
+.wall-plane {
+  --wall-gap: calc(22 * var(--u));
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  align-items: start;
+  gap: var(--wall-gap);
+  /* Shorter than one set of cards, so a column covers it all through the loop. */
+  height: calc(1600 * var(--u));
+  transform: translate(-50%, -50%) rotateX(32deg) rotateY(14deg) rotateZ(-18deg);
+}
+.wall-column {
+  flex: none;
+  width: calc(290 * var(--u));
+}
+.wall-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: var(--wall-gap);
+  overflow: hidden;
+  border-radius: calc(14 * var(--u));
+  background: var(--surface);
+  box-shadow: 0 0 0 1px #0000000f;
+}
+.wall-card img {
+  height: 100%;
+  object-fit: cover;
+}
+/* Shown until the project has an image in content/wall.json. */
+.wall-card:not(:has(img)) {
+  padding: calc(22 * var(--u));
+  background: #d9d9d9;
+}
+.wall-card strong {
+  font: 500 calc(34 * var(--u)) / 1.1 var(--font);
+  letter-spacing: -0.03em;
+}
+.wall-card span {
+  color: var(--muted);
+}
+.work-wall[data-focus] .wall-card:not([data-active]) {
+  opacity: 0.25;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wall-card {
+    transition: opacity 240ms ease-out;
+  }
+  .wall-column {
+    animation: wall-drift var(--motion-wall) linear infinite;
+  }
+  .wall-column:nth-child(even) {
+    animation-direction: reverse;
+    animation-delay: calc(var(--motion-wall) * -0.4);
+  }
+  .works-page:has([data-active]) .wall-column {
+    animation-play-state: paused;
+  }
+}
+@keyframes wall-drift {
+  to {
+    transform: translateY(-50%);
+  }
+}
+/* Columns 1 to 5 hold the title and preview here, so the wall becomes a band. */
+@media (max-width: 1279px) {
+  .work-wall {
+    --u: max(0.8px, 100vw / 1000);
+    position: relative;
+    width: 100%;
+    height: clamp(220px, 34svh, 340px);
+    max-height: none;
+  }
+}
