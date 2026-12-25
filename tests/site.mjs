@@ -52,38 +52,44 @@ try {
     }
     console.log(width, "passed");
   }
+  // Expected boxes are Figma pixels (1920 frame) and scale with the window.
+  for (const width of [1280, 1512, 1920, 2560]) {
+    const scale = width / 1920;
+    const height = Math.round(1080 * scale);
+    await page.setViewportSize({ width, height });
+    const checkBox = async (selector, expected) => {
+      const box = await page.locator(selector).boundingBox();
+      for (const [key, value] of Object.entries(expected)) {
+        assert(
+          Math.abs(box[key] - value * scale) < 1.5,
+          width + " " + selector + " " + key,
+        );
+      }
+    };
+    await page.goto(url);
+    await checkBox(".site-header", { height: 60 });
+    for (const [n, x] of [972, 1070, 1173, 1284].entries())
+      await checkBox(`.navigation a:nth-child(${n + 1})`, { x });
+    await checkBox(".contact", { x: 1694 });
+    await checkBox(".site-footer", { y: 1080, height: 700 });
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await checkBox(".site-footer", { y: 380 });
+    await page.locator(".navigation a").first().click();
+    await page.locator(".work-list").waitFor();
+    const preview = { x: 825.1, y: 245.56, width: 419, height: 260 };
+    await checkBox(".works-index h1", { x: 825.1, y: 120.56, height: 95 });
+    await checkBox(".works-index .filters", { x: 1261.1, y: 179.07 });
+    await checkBox(".work-preview", preview);
+    await checkBox(".work-list", {
+      x: 1321,
+      y: 245.56,
+      width: 499.86,
+      height: 442,
+    });
+    await page.locator("#work-04").hover();
+    await checkBox("#work-04 img", preview);
+  }
   await page.setViewportSize({ width: 1920, height: 1080 });
-  const checkBox = async (selector, expected) => {
-    const box = await page.locator(selector).boundingBox();
-    for (const [key, value] of Object.entries(expected)) {
-      assert(Math.abs(box[key] - value) < 1, selector + " " + key);
-    }
-  };
-  await page.goto(url);
-  await checkBox(".site-footer", { y: 1080, height: 700 });
-  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-  await checkBox(".site-footer", { y: 380 });
-  await page.locator(".navigation a").first().click();
-  await page.locator(".work-list").waitFor();
-  await checkBox(".work-preview", {
-    x: 825.1,
-    y: 245.56,
-    width: 419,
-    height: 260,
-  });
-  await checkBox(".work-list", {
-    x: 1321,
-    y: 245.56,
-    width: 499.86,
-    height: 442,
-  });
-  await page.locator("#work-04").hover();
-  await checkBox("#work-04 img", {
-    x: 825.1,
-    y: 245.56,
-    width: 419,
-    height: 260,
-  });
   await page.goto(url + "works/ux/");
   await page.locator(".work").first().click();
   await page.locator(".back").waitFor();
