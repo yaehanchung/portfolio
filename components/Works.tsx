@@ -10,7 +10,8 @@ export default function Works({ slug = "" }: { slug?: string }) {
       <nav className="filters" aria-label="Filter by category">
         {filters.map(
           ([key, , , label]) =>
-            label && (
+            label &&
+            (key === "" || workRows(key).length > 0) && (
               <Link
                 key={key}
                 href={worksPath(key)}

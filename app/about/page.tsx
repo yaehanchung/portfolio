@@ -16,9 +16,9 @@ export default function About() {
         <div className="intro">
           <h1 lang="en">Yaehan Chung</h1>
           <p className="statement">
-            현장의 목소리를 직접 듣고,
+            현장의 목소리를 직접 듣고,{" "}
             <br />
-            반복되는 불편을 데이터로 확인해
+            반복되는 불편을 데이터로 확인해{" "}
             <br />
             화면을 설계하는 UX 프로덕트 디자이너 정예한입니다.
           </p>

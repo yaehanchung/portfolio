@@ -36,10 +36,20 @@ try {
         assert((await footer.boundingBox()).y < page.viewportSize().height);
         assert.equal((await page.locator(".site-header").boundingBox()).y, 0);
       }
+      if (route === "/about/" && width <= 1000) {
+        const statement = await page.locator(".statement").innerText();
+        assert.match(statement, /듣고, 반복되는/);
+        assert.match(statement, /확인해 화면을/);
+      }
       if (count) assert.equal(await page.locator(".work").count(), count);
       if (route === "/works/") {
         assert.equal(await page.locator(".work-row").count(), 6);
-        assert.equal(await page.locator(".filters a").count(), 7);
+        assert.deepEqual(await page.locator(".filters a").allTextContents(), [
+          "ALL",
+          "UX Research",
+          "GUI",
+          "AI Design",
+        ]);
         await page.locator(".contact").click();
         await page.locator("dialog[open]").waitFor();
         assert(

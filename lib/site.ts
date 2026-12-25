@@ -5,7 +5,7 @@ export const asset = (path: string) =>
 // The last field is the label in the Works index. Keep old category URLs reachable.
 export const filters = [
   ["", "All", "All", "ALL"],
-  ["research", "UX Research", "UX Research", "UX Reserch"],
+  ["research", "UX Research", "UX Research", "UX Research"],
   ["gui", "GUI", "GUI", "GUI"],
   ["branding", "Branding", "Branding", "Branding"],
   ["motion", "Motion Design", "Motion", "Motion"],
