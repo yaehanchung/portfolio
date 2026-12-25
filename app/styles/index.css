@@ -32,11 +32,14 @@
   grid-area: 2 / 6 / auto / 9;
   margin-inline: calc(0.105 * var(--u)) calc(-4.105 * var(--u));
   background: #d9d9d9;
-}
-.work-preview,
-.work-hover {
   aspect-ratio: 419 / 260;
   border-radius: calc(10 * var(--u));
+  overflow: hidden;
+}
+.work-preview img {
+  height: 100%;
+  object-fit: cover;
+  object-position: left;
 }
 .work-list {
   grid-area: 2 / 9 / auto / -1;
@@ -66,26 +69,12 @@
   line-height: calc(21 * var(--u));
   white-space: nowrap;
 }
-a.work-row:is(:hover, :focus-visible) :is(p, span) {
+.work-row[data-active] :is(p, span) {
   color: #000;
-}
-.work-hover {
-  display: none;
-  position: absolute;
-  grid-area: 2 / 6 / auto / 9;
-  left: calc(0.105 * var(--u));
-  top: 0;
-  width: calc(100% + 4 * var(--u));
-  object-fit: cover;
-  pointer-events: none;
-}
-.work-row:is(:hover, :focus-visible) .work-hover {
-  display: block;
 }
 @media (max-width: 1279px) {
   .works-index h1,
-  .work-preview,
-  .work-hover {
+  .work-preview {
     grid-column: 1 / 6;
   }
   .works-index .filters,
@@ -113,8 +102,7 @@ a.work-row:is(:hover, :focus-visible) :is(p, span) {
     gap: 12px 20px;
     justify-content: start;
   }
-  .work-preview,
-  .work-hover {
+  .work-preview {
     grid-row: 3;
   }
   .work-list {
@@ -129,11 +117,9 @@ a.work-row:is(:hover, :focus-visible) :is(p, span) {
   .works-index h1 {
     font-size: 54px;
   }
-  .work-preview,
-  .work-hover {
+  .work-preview {
     grid-column: 1;
     margin: 0;
-    width: 100%;
     max-width: 419px;
   }
   .work-list {

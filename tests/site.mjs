@@ -87,9 +87,21 @@ try {
       height: 442,
     });
     await page.locator("#work-04").hover();
-    await checkBox("#work-04 img", preview);
+    await checkBox(".work-preview img", preview);
+    await checkBox(".work-wall", { x: 0, y: 60, width: 765, height: 1020 });
+    assert(await page.locator(".wall-card[data-active]").count());
   }
   await page.setViewportSize({ width: 1920, height: 1080 });
+  // A wall card opens its project and lights up the matching row. Follow the
+  // pointer position, since the cards are tilted and moving.
+  await page.goto(url + "works/ai/");
+  await page.locator(".work-wall").waitFor();
+  await page.mouse.move(380, 500);
+  await page.locator("#work-03[data-active]").waitFor();
+  await page.mouse.click(380, 500);
+  await page.waitForURL("**/project/03/?from=ai");
+  await page.goto(url + "works/branding/");
+  assert.equal(await page.locator(".work-wall").count(), 0);
   await page.goto(url + "works/ux/");
   await page.locator(".work").first().click();
   await page.locator(".back").waitFor();

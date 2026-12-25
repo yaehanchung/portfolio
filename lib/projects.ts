@@ -25,6 +25,7 @@ export function categoryLabel(p: Project) {
     .map((c) => filters.find((f) => f[1] === c)?.[2] ?? c)
     .join(" / ");
 }
+export type WorkRow = (typeof entries)[number];
 // An index entry can exist before its case study is ready.
 export function workRows(slug: string) {
   const filter = filters.find(([key]) => key === slug);

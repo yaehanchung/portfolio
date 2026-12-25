@@ -14,6 +14,7 @@ Node.js 24에서 처음에는 `npm ci`, 이후에는 `npm run dev`로 실행합�
 
 - 프로젝트 목록과 상세는 content/projects.json의 배열 순서를 따릅니다. 항목 하나를 복제하고 고유한 영문 또는 숫자 id를 지정합니다. categories에는 UX, AI, Motion Design, Graphic Design, Fine Arts 중 해당 값을 넣습니다.
 - 파일은 public 아래에 넣고 public을 제외한 경로를 기록합니다. thumbnail을 생략하면 cover가 쓰입니다. media 항목은 image(src, alt), video(src, poster), pdf(src, title)를 지원합니다.
+- Works 왼쪽 카드 벽은 content/wall.json의 순서를 따릅니다. 한 프로젝트에 카드를 여러 장 둘 수 있고, 이미지는 public/wall에 가로 720px WebP로 넣습니다. src가 없는 카드는 "이미지 준비 중"으로 표시됩니다.
 - About 본문은 app/about/page.tsx, 목차는 components/BioIndex.tsx에서 수정합니다.
 - 공통 메뉴와 연락처는 components/Header.tsx와 components/Contact.tsx, 포인터 효과는 lib/bloom.ts에서 관리합니다.
 - 공통 색상과 그리드는 app/tokens.css, 레이아웃과 반응형 규칙은 app/globals.css에 있습니다.
