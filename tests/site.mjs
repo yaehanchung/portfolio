@@ -104,6 +104,12 @@ try {
         width + " feature",
       );
   }
+  // Clicking the middle of any section, image included, opens its project.
+  for (const id of ["01", "02", "03", "04"]) {
+    await page.goto(url + "works/");
+    await page.locator("#work-" + id).click();
+    await page.waitForURL("**/project/" + id + "/");
+  }
   await page.goto(url + "works/branding/");
   assert.equal(await page.locator(".feature").count(), 0);
   await page.goto(url + "works/ux/");

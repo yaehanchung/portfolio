@@ -74,8 +74,9 @@
 .feature:hover a {
   text-decoration-thickness: 2px;
 }
+/* No opacity here: it would drop the click area below the image mid-press. */
 .feature a:active {
-  opacity: 0.6;
+  text-decoration-thickness: 3px;
 }
 .feature a:focus-visible {
   outline: 0;
