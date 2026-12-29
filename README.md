@@ -20,7 +20,7 @@ Node.js 24에서 처음에는 `npm ci`, 이후에는 `npm run dev`로 실행합�
 - 공통 메뉴와 연락처는 components/Header.tsx와 components/Contact.tsx, 포인터 효과는 lib/bloom.ts에서 관리합니다.
 - 공통 색상과 그리드는 app/tokens.css, 레이아웃과 반응형 규칙은 app/globals.css에 있습니다.
 - 이전 Works의 카드 벽(components/WorkWall.tsx, content/wall.json, app/styles/wall.css, public/wall)은 지금 쓰지 않지만 보관합니다.
-- 디자인용 AI 스킬은 .claude/skills에 있고 .agents/skills가 같은 폴더를 가리킵니다. 출처와 버전은 .claude/skills/SOURCES.md에 있습니다.
+- 디자인용 AI 스킬은 .claude/skills에 있고 .agents/skills가 같은 폴더를 가리킵니다. 언제 쓰는지는 AGENTS.md, 출처와 버전은 .claude/skills/SOURCES.md에 있습니다.
 
 ## GitHub Pages
 
