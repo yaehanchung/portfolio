@@ -10,7 +10,11 @@ export default function Footer() {
           width={1144}
           height={281}
         />
-        <p>글로벌한 경험과 시각으로 성실하고 책임감 있게.</p>
+        <p>
+          글로벌한 경험과 시각으로
+          <br />
+          성실하고 책임감 있게.
+        </p>
       </div>
       <div>
         <nav aria-label="Social links">

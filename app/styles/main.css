@@ -125,7 +125,7 @@
   font: 400 1rem/1.4 var(--font);
 }
 
-/* The signature carries the footer. Everything else is one quiet size. */
+/* Signature, two lines of text, links. Everything is one quiet size. */
 .site-footer {
   display: flex;
   flex-wrap: wrap;
@@ -142,9 +142,9 @@
 }
 .site-footer img {
   display: block;
-  width: clamp(200px, 17vw, 330px);
+  width: clamp(112px, 8vw, 154px);
   height: auto;
-  margin-bottom: 20px;
+  margin-bottom: 10px;
   /* The ink starts 2.7% into the file. This lines it up with the text. */
   transform: translateX(-2.7%);
 }
