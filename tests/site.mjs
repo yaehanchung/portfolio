@@ -105,13 +105,13 @@ try {
             ).then((loaded) => loaded.every(Boolean)),
           ),
         );
-        const language = page.locator(".nav-language button");
-        await language.last().click();
+        const language = page.locator(".nav-language select");
+        await language.selectOption("ko");
         assert.equal(
           await page.locator(".navigation a").first().innerText(),
           "작업",
         );
-        await language.first().click();
+        await language.selectOption("en");
         assert.equal(
           await page.locator(".navigation a").first().innerText(),
           "Works",
@@ -148,13 +148,13 @@ try {
       await checkBox(`.navigation a:nth-child(${n + 1})`, { x });
     // Contact ends on the right margin, in both languages.
     const actions = [];
-    for (const n of [1, 0]) {
-      await page.locator(".nav-language button").nth(n).click();
+    for (const value of ["ko", "en"]) {
+      await page.locator(".nav-language select").selectOption(value);
       const contact = await page.locator(".contact").boundingBox();
       assert(Math.abs(contact.x + contact.width - 1820 * scale) < 1.5);
       actions.push((await page.locator(".nav-language").boundingBox()).x);
     }
-    assert(Math.abs(actions[0] - actions[1]) < 1, "language buttons stay");
+    assert(Math.abs(actions[0] - actions[1]) < 1, "language dropdown stays");
     await checkBox(".site-footer", { y: 1080 });
     await page.locator(".navigation a").first().click();
     await page.locator(".works-page").waitFor();

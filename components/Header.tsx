@@ -48,14 +48,18 @@ export default function Header() {
         ))}
       </nav>
       <div className="header-actions">
-        <div className="nav-language" role="group" aria-label="Menu language">
-          <button type="button" aria-pressed={!ko} onClick={() => setKo(false)}>
-            ENG
-          </button>
-          <span aria-hidden="true">/</span>
-          <button type="button" aria-pressed={ko} onClick={() => setKo(true)}>
-            KOR
-          </button>
+        <div className="nav-language">
+          <select
+            aria-label="Menu language"
+            value={ko ? "ko" : "en"}
+            onChange={(e) => setKo(e.target.value === "ko")}
+          >
+            <option value="en">ENG</option>
+            <option value="ko">KOR</option>
+          </select>
+          <svg viewBox="0 0 10 6" aria-hidden="true">
+            <path d="m1 1 4 4 4-4" />
+          </svg>
         </div>
         <Contact direct={page === "contact"} ko={ko} />
       </div>
