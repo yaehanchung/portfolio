@@ -152,8 +152,9 @@
   display: block;
   width: clamp(200px, 17vw, 330px);
   height: auto;
-  /* The file has a little empty space around the ink. */
-  margin: 0 0 20px -5px;
+  margin-bottom: 20px;
+  /* The ink starts 2.7% into the file. This lines it up with the text. */
+  transform: translateX(-2.7%);
 }
 .site-footer nav {
   display: flex;
