@@ -41,15 +41,24 @@ try {
         assert.match(statement, /듣고, 반복되는/);
         assert.match(statement, /확인해 화면을/);
       }
-      if (count) assert.equal(await page.locator(".work").count(), count);
+      if (count) assert.equal(await page.locator(".feature").count(), count);
       if (route === "/works/") {
-        assert.equal(await page.locator(".work-row").count(), 6);
-        assert.deepEqual(await page.locator(".filters a").allTextContents(), [
-          "ALL",
-          "UX Research",
-          "GUI",
-          "AI Design",
+        assert.deepEqual(await page.locator(".feature h2").allTextContents(), [
+          "당근스토어",
+          "NAVIS",
+          "로고스 외국어대학교",
+          "한국투자부동산신탁",
         ]);
+        assert(
+          await page.locator(".feature img").evaluateAll((images) =>
+            Promise.all(
+              images.map((i) => {
+                i.loading = "eager";
+                return i.decode().then(() => i.naturalWidth > 0);
+              }),
+            ).then((loaded) => loaded.every(Boolean)),
+          ),
+        );
         await page.locator(".contact").click();
         await page.locator("dialog[open]").waitFor();
         assert(
@@ -85,35 +94,20 @@ try {
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await checkBox(".site-footer", { y: 380 });
     await page.locator(".navigation a").first().click();
-    await page.locator(".work-list").waitFor();
-    const preview = { x: 825.1, y: 245.56, width: 419, height: 260 };
-    await checkBox(".works-index h1", { x: 825.1, y: 120.56, height: 95 });
-    await checkBox(".works-index .filters", { x: 1261.1, y: 179.07 });
-    await checkBox(".work-preview", preview);
-    await checkBox(".work-list", {
-      x: 1321,
-      y: 245.56,
-      width: 499.86,
-      height: 442,
-    });
-    await page.locator("#work-04").hover();
-    await checkBox(".work-preview img", preview);
-    await checkBox(".work-wall", { x: 0, y: 60, width: 765, height: 1020 });
-    assert(await page.locator(".wall-card[data-active]").count());
+    await page.locator(".works-page").waitFor();
+    // Each project fills the full width of the window.
+    for (const box of await page
+      .locator(".feature")
+      .evaluateAll((all) => all.map((f) => f.getBoundingClientRect().toJSON())))
+      assert(
+        box.x === 0 && Math.abs(box.width - width) < 1,
+        width + " feature",
+      );
   }
-  await page.setViewportSize({ width: 1920, height: 1080 });
-  // A wall card opens its project and lights up the matching row. Follow the
-  // pointer position, since the cards are tilted and moving.
-  await page.goto(url + "works/ai/");
-  await page.locator(".work-wall").waitFor();
-  await page.mouse.move(380, 500);
-  await page.locator("#work-03[data-active]").waitFor();
-  await page.mouse.click(380, 500);
-  await page.waitForURL("**/project/03/?from=ai");
   await page.goto(url + "works/branding/");
-  assert.equal(await page.locator(".work-wall").count(), 0);
+  assert.equal(await page.locator(".feature").count(), 0);
   await page.goto(url + "works/ux/");
-  await page.locator(".work").first().click();
+  await page.locator(".feature").first().click();
   await page.locator(".back").waitFor();
   await page.locator(".paging a").last().click();
   await page.waitForURL("**/project/02/?from=ux");
