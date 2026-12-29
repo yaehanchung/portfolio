@@ -61,7 +61,7 @@ try {
         assert.equal(await page.locator("main article").count(), 3);
         assert.equal(await page.locator("main :is(img, a)").count(), 0);
       }
-      if (route.startsWith("/project/")) {
+      if (route.startsWith("/project/") || route === "/about/") {
         assert.equal(
           await page.evaluate(
             () => getComputedStyle(document.body).backgroundColor,

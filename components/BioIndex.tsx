@@ -53,7 +53,7 @@ export default function BioIndex() {
   return (
     <nav ref={ref} className="bio-index" aria-label="프로필 목차" lang="en">
       <a href="#experience">Work Experiences</a>
-      <Link href="/works/">Projects</Link>
+      <Link href="/projects/">Projects</Link>
       <a href="#education">Education</a>
       <a href="#awards">Awards</a>
       <a href="#activities">Activities</a>

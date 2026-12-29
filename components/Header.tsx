@@ -23,8 +23,8 @@ export default function Header() {
     <header
       className="site-header"
       ref={header}
-      // Case studies are dark from the first paint, before any script runs.
-      data-dark={page === "project" ? "" : undefined}
+      // These pages are dark from the first paint, before any script runs.
+      data-dark={page === "project" || page === "about" ? "" : undefined}
     >
       <Link href="/" className="wordmark">
         yaehanchung
