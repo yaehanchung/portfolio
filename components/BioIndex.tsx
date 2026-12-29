@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { useEffect, useRef } from "react";
 export default function BioIndex() {
   const ref = useRef<HTMLElement>(null);
@@ -53,7 +52,7 @@ export default function BioIndex() {
   return (
     <nav ref={ref} className="bio-index" aria-label="프로필 목차" lang="en">
       <a href="#experience">Work Experiences</a>
-      <Link href="/projects/">Projects</Link>
+      <a href="#projects">Projects</a>
       <a href="#education">Education</a>
       <a href="#awards">Awards</a>
       <a href="#activities">Activities</a>

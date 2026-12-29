@@ -9,7 +9,6 @@ import Contact from "./Contact";
 const links = [
   ["works", "Works", "작업"],
   ["gallery", "Gallery", "갤러리"],
-  ["projects", "Projects", "프로젝트"],
   ["about", "About", "소개"],
 ] as const;
 

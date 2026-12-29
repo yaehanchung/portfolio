@@ -1,5 +1,6 @@
 import { asset } from "@/lib/site";
 import BioIndex from "@/components/BioIndex";
+import ResumeProjects from "@/components/ResumeProjects";
 export const metadata = { title: "About" };
 export default function About() {
   return (
@@ -65,6 +66,12 @@ export default function About() {
                 </p>
               </div>
             </article>
+          </div>
+        </section>
+        <section className="resume" id="projects">
+          <h2 lang="en">Projects</h2>
+          <div className="entries">
+            <ResumeProjects />
           </div>
         </section>
         <section className="resume" id="education">

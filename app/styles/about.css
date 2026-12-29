@@ -124,6 +124,60 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Resume projects open in place. */
+details.about-entry {
+  display: block;
+  max-width: 682px;
+}
+.about-entry summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 12px;
+  column-gap: 24px;
+  list-style: none;
+  cursor: pointer;
+}
+.about-entry summary::-webkit-details-marker {
+  display: none;
+}
+.about-entry summary > p {
+  grid-column: 1;
+}
+.about-entry summary svg {
+  align-self: center;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.about-entry summary:hover svg {
+  stroke: var(--active);
+}
+.about-entry[open] summary svg {
+  transform: rotate(180deg);
+}
+.about-entry dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px 20px;
+  margin-top: 16px;
+}
+.about-entry dl dt {
+  color: var(--muted);
+}
+.about-entry > a {
+  display: inline-block;
+  margin-top: 8px;
+  padding-block: 10px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .about-entry summary svg {
+    transition: transform var(--motion-feedback) ease-out;
+  }
+}
+
 @media (max-width: 1000px) {
   .statement br {
     display: none;

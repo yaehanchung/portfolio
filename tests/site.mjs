@@ -19,7 +19,6 @@ try {
       ["/works/ux/", 3],
       ["/works/ai/", 1],
       ["/project/01/", null],
-      ["/projects/", null],
     ]) {
       await page.goto(url + route.slice(1));
       assert(
@@ -56,10 +55,26 @@ try {
         assert.match(statement, /확인해 화면을/);
       }
       if (count) assert.equal(await page.locator(".feature").count(), count);
-      // Projects holds resume text only, never the Works case studies.
-      if (route === "/projects/") {
-        assert.equal(await page.locator("main article").count(), 6);
-        assert.equal(await page.locator("main :is(img, a)").count(), 0);
+      if (route === "/about/") {
+        // Six closed projects. Three of them lead to their case study.
+        const projects = page.locator("#projects details");
+        assert.equal(await projects.count(), 6);
+        assert.equal(await page.locator("#projects dl:visible").count(), 0);
+        for (const summary of await projects.locator("summary").all())
+          await summary.click();
+        assert.equal(await page.locator("#projects dl:visible").count(), 6);
+        assert.deepEqual(
+          await projects
+            .locator("a")
+            .evaluateAll((all) => all.map((a) => a.pathname.slice(-12))),
+          ["/project/01/", "/project/02/", "/project/03/"],
+        );
+        assert(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+          width + " open projects fit",
+        );
       }
       if (route.startsWith("/project/") || route === "/about/") {
         assert.equal(
@@ -144,7 +159,7 @@ try {
     };
     await page.goto(url);
     await checkBox(".site-header", { height: 60 });
-    for (const [n, x] of [972, 1070, 1173, 1284].entries())
+    for (const [n, x] of [972, 1070, 1173].entries())
       await checkBox(`.navigation a:nth-child(${n + 1})`, { x });
     // Contact ends on the right margin, in both languages.
     const actions = [];
