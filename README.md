@@ -12,7 +12,8 @@ Node.js 24에서 처음에는 `npm ci`, 이후에는 `npm run dev`로 실행합�
 
 ## 수정 위치
 
-- 프로젝트 목록과 상세는 content/projects.json의 배열 순서를 따릅니다. 항목 하나를 복제하고 고유한 영문 또는 숫자 id를 지정합니다. categories에는 UX, AI, Motion Design, Graphic Design, Fine Arts 중 해당 값을 넣습니다.
+- Projects 페이지는 이력서의 프로젝트를 글로만 보여줍니다. 내용은 content/resume-projects.json에서 고칩니다. Works에 있는 작업물은 넣지 않습니다.
+- Gallery와 상세 페이지는 content/projects.json의 배열 순서를 따릅니다. 항목 하나를 복제하고 고유한 영문 또는 숫자 id를 지정합니다. categories에는 UX, AI, Motion Design, Graphic Design, Fine Arts 중 해당 값을 넣습니다.
 - 파일은 public 아래에 넣고 public을 제외한 경로를 기록합니다. thumbnail을 생략하면 cover가 쓰입니다. media 항목은 image(src, alt), video(src, poster), pdf(src, title)를 지원합니다.
 - Works 페이지는 content/works.json의 순서를 따릅니다. feature가 있는 항목만 화면에 나오며, 배경색(background), 글자색(ink), 한 줄 소개(line), 이미지(image)를 여기서 고칩니다. 이미지는 public/works에 배경을 지운 WebP로 넣습니다. HOP IN과 DOTS는 이미지와 상세 페이지가 준비되면 feature를 추가합니다.
 - About 본문은 app/about/page.tsx, 목차는 components/BioIndex.tsx에서 수정합니다.

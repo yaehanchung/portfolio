@@ -19,6 +19,7 @@ try {
       ["/works/ux/", 3],
       ["/works/ai/", 1],
       ["/project/01/", null],
+      ["/projects/", null],
     ]) {
       await page.goto(url + route.slice(1));
       assert(
@@ -55,6 +56,11 @@ try {
         assert.match(statement, /확인해 화면을/);
       }
       if (count) assert.equal(await page.locator(".feature").count(), count);
+      // Projects holds resume text only, never the Works case studies.
+      if (route === "/projects/") {
+        assert.equal(await page.locator("main article").count(), 3);
+        assert.equal(await page.locator("main :is(img, a)").count(), 0);
+      }
       if (route.startsWith("/project/")) {
         assert.equal(
           await page.evaluate(
