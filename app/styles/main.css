@@ -45,27 +45,16 @@
 .wordmark {
   justify-self: start;
   gap: calc(4 * var(--u));
+  font-weight: 500;
 }
 .signature {
-  position: relative;
-  overflow: hidden;
+  width: calc(91.758 * var(--u));
   pointer-events: none;
 }
 .signature img {
-  position: absolute;
-  max-width: none;
-}
-.wordmark .signature {
-  width: calc(91.758 * var(--u));
-  height: calc(22.527 * var(--u));
-  mix-blend-mode: multiply;
+  display: block;
+  width: 100%;
   opacity: 0.4;
-}
-.wordmark img {
-  width: 238.8%;
-  height: 729.16%;
-  left: -80.33%;
-  top: -296.78%;
 }
 
 .navigation {
@@ -131,87 +120,53 @@
   font: 400 1rem/1.4 var(--font);
 }
 
+/* The signature carries the footer. Everything else is one quiet size. */
 .site-footer {
-  position: relative;
-  overflow: clip;
-  height: calc(700 * var(--u));
-  background: #121212;
-  color: white;
-  font: 400 var(--type-nav) / calc(21 / 18) var(--font);
-}
-.footer-intro,
-.footer-social,
-.site-footer .signature,
-.footer-name,
-.site-footer small {
-  position: absolute;
-}
-.footer-intro {
-  left: 5.17507%;
-  top: 9.52405%;
-  display: grid;
-  grid-template-columns: calc(206 * var(--u)) calc(241 * var(--u));
-  align-items: start;
-  gap: calc(86 * var(--u));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 32px 40px;
+  padding: clamp(56px, 5vw, 96px) var(--gutter) clamp(32px, 3vw, 56px);
+  background: var(--surface);
+  color: #1d1d1f;
+  font-size: 15px;
   line-height: 1.5;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
 }
-.footer-intro > p {
-  font-size: calc(20 * var(--u));
-  letter-spacing: -0.02em;
-  white-space: nowrap;
+.site-footer img {
+  display: block;
+  width: clamp(200px, 17vw, 330px);
+  height: auto;
+  /* The file has a little empty space around the ink. */
+  margin: 0 0 20px -5px;
 }
-.footer-roles {
-  display: grid;
-  gap: calc(4 * var(--u));
-  opacity: 0.6;
-  white-space: nowrap;
+.site-footer nav {
+  display: flex;
+  gap: 28px;
 }
-.footer-social {
-  left: 88.41461%;
-  top: 9.23833%;
-  width: calc(75 * var(--u));
-  display: grid;
-  gap: calc(14 * var(--u));
+.site-footer nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
-.footer-social a:hover {
-  color: #ccc;
-}
-.site-footer .signature {
-  left: 4.57377%;
-  top: 41.3642%;
-  width: 14.56818vw;
-  aspect-ratio: 279.709 / 70.951;
-  mix-blend-mode: screen;
-  opacity: 0.7;
-}
-.site-footer .signature img {
-  width: 238.19%;
-  height: 704.25%;
-  left: -80.65%;
-  top: -282.19%;
-}
-.footer-name {
-  left: 3.541667%;
-  width: 93.17708333%;
-  top: 45.46136%;
-  font-weight: 500;
-  overflow: visible;
-  fill: currentColor;
-  font-size: 250px;
-  letter-spacing: -0.02em;
-  opacity: 0.2;
+.site-footer nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .site-footer small {
-  left: 4.98556%;
-  top: 89.217%;
-  font-size: calc(16 * var(--u));
-  line-height: calc(19 / 16);
-  opacity: 0.8;
+  display: block;
+  font-size: inherit;
+  color: #6e6e73;
 }
-@media (max-width: 1279px) {
-  .site-footer {
-    height: max(480px, 36.458333vw);
+@media (min-width: 761px) {
+  .site-footer > div + div {
+    text-align: right;
   }
+}
+
+@media (max-width: 1279px) {
   .site-header {
     grid-template-columns: 1fr auto auto;
     column-gap: 6vw;
@@ -233,9 +188,6 @@
   }
   .wordmark .signature {
     display: none;
-  }
-  .footer-intro {
-    gap: 4vw;
   }
 }
 @media (max-width: 760px) {
@@ -267,45 +219,6 @@
   .contact img {
     display: none;
   }
-  .site-footer {
-    height: clamp(415px, 70vw, 490px);
-  }
-  .footer-intro,
-  .footer-social {
-    top: 32px;
-  }
-  .footer-intro {
-    left: var(--gutter);
-    grid-template-columns: auto;
-    gap: 20px;
-  }
-  .footer-intro > p {
-    font-size: 17px;
-  }
-  .footer-roles,
-  .footer-social {
-    font-size: 15px;
-  }
-  .footer-social {
-    left: auto;
-    right: var(--gutter);
-    width: auto;
-  }
-  .site-footer .signature {
-    top: auto;
-    bottom: calc(94px + 13vw);
-    width: 116px;
-  }
-  .footer-name {
-    top: auto;
-    bottom: 80px;
-  }
-  .site-footer small {
-    left: var(--gutter);
-    top: auto;
-    bottom: 30px;
-    font-size: 13px;
-  }
 }
 @media (max-width: 365px) {
   .header-actions {
@@ -319,8 +232,6 @@
 @media (min-width: 375px) and (max-width: 760px) {
   .wordmark .signature {
     display: block;
-    width: clamp(44px, calc(100vw - 331px), 91.758px);
-    height: auto;
-    aspect-ratio: 91.758 / 22.527;
+    width: clamp(40px, calc(100vw - 335px), 91.758px);
   }
 }

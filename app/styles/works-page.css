@@ -1,6 +1,5 @@
 /* Works: one project per full-width colour section. */
-.works-page,
-.works-footer {
+.works-page {
   color: #1d1d1f;
   letter-spacing: -0.02em;
   line-height: 1.5;
@@ -103,52 +102,4 @@
 .works-empty {
   padding: 0 var(--gutter) 160px;
   text-align: center;
-}
-.works-footer {
-  display: grid;
-  gap: clamp(56px, 7vw, 104px);
-  padding: clamp(72px, 9vw, 144px) var(--gutter) 40px;
-  background: var(--surface);
-}
-.works-footer > div {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: end;
-  gap: 40px;
-}
-.works-footer > div + div {
-  align-items: center;
-  gap: 8px 32px;
-  font-size: 15px;
-}
-.works-footer p {
-  font-size: clamp(26px, 3.1vw, 46px);
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.035em;
-}
-.works-footer .signature {
-  width: 168px;
-  aspect-ratio: 91.758 / 22.527;
-  mix-blend-mode: multiply;
-}
-.works-footer .signature img {
-  width: 238.8%;
-  height: 729.16%;
-  left: -80.33%;
-  top: -296.78%;
-}
-.works-footer nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 28px;
-}
-.works-footer nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-.works-footer small {
-  font-size: 14px;
 }

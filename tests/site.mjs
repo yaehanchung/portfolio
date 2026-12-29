@@ -119,9 +119,7 @@ try {
     for (const [n, x] of [972, 1070, 1173, 1284].entries())
       await checkBox(`.navigation a:nth-child(${n + 1})`, { x });
     await checkBox(".contact", { x: 1694 });
-    await checkBox(".site-footer", { y: 1080, height: 700 });
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await checkBox(".site-footer", { y: 380 });
+    await checkBox(".site-footer", { y: 1080 });
     await page.locator(".navigation a").first().click();
     await page.locator(".works-page").waitFor();
     // Each project fills the full width of the window.

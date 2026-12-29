@@ -34,7 +34,7 @@ export default function Header() {
       <Link href="/" className="wordmark">
         yaehanchung
         <span className="signature">
-          <img alt="" src={asset("signature-dark.png")} />
+          <img alt="" src={asset("signature.png")} />
         </span>
       </Link>
       <nav className="navigation" aria-label="Main navigation">

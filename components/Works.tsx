@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import Footer from "@/components/Footer";
 import { asset } from "@/lib/site";
 import { detail, workRows } from "@/lib/projects";
 
@@ -49,38 +50,7 @@ export default function Works({ slug = "" }: { slug?: string }) {
           <p className="works-empty">아직 등록된 작업이 없습니다.</p>
         )}
       </main>
-      <footer className="works-footer">
-        <div>
-          <p>
-            글로벌한 경험과 시각으로
-            <br />
-            성실하고 책임감 있게.
-          </p>
-          <span className="signature">
-            <img src={asset("signature-dark.png")} alt="Behart 서명" />
-          </span>
-        </div>
-        <div>
-          <nav aria-label="Social links">
-            <a href="mailto:yaehan0308@gmail.com">Gmail</a>
-            <a
-              href="https://www.linkedin.com/in/%EC%98%88%ED%95%9C-%EC%A0%95-89217a34a/"
-              target="_blank"
-              rel="noopener"
-            >
-              LinkedIn
-            </a>
-            <a
-              href="https://www.instagram.com/behart__/"
-              target="_blank"
-              rel="noopener"
-            >
-              Instagram
-            </a>
-          </nav>
-          <small>© 2026 Yaehan Chung</small>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }
