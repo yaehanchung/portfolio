@@ -74,6 +74,22 @@ video {
   margin-top: 40px;
   padding-top: var(--space-24);
 }
+/* Slides run edge to edge and stack without gaps. */
+.project :is(.cover, .gallery) {
+  width: auto;
+  max-width: none;
+  margin-inline: calc(var(--gutter) * -1);
+  border-radius: 0;
+}
+.project .cover {
+  width: calc(100% + var(--gutter) * 2);
+}
+.project .gallery {
+  gap: 0;
+}
+.project .gallery > * {
+  border-radius: 0;
+}
 /* One column here, so the text starts at the same edge as its heading. */
 @media (max-width: 680px) {
   .story > :is(h2, p, .story-image) {

@@ -36,7 +36,6 @@
   padding: clamp(72px, 7.5vw, 120px) 24px clamp(32px, 5vw, 80px);
   overflow: hidden;
   text-align: center;
-  scroll-margin-top: var(--header-height);
 }
 .feature[data-flush] {
   padding-bottom: 0;

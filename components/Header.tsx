@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { asset } from "@/lib/site";
 import Contact from "./Contact";
 
@@ -15,8 +15,22 @@ const links = [
 export default function Header() {
   const page = usePathname().split("/")[1];
   const [ko, setKo] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  // Scrolling down hides the header, scrolling up brings it back.
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = Math.max(0, window.scrollY);
+      // Ignore tiny moves, such as a resting finger.
+      if (y > 0 && Math.abs(y - last) < 6) return;
+      setHidden(y > last && y > 80);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   return (
-    <header className="site-header">
+    <header className="site-header" data-hidden={hidden || undefined}>
       <Link href="/" className="wordmark">
         yaehanchung
         <span className="signature">

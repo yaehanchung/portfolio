@@ -34,7 +34,16 @@ try {
           window.scrollTo(0, document.body.scrollHeight),
         );
         assert((await footer.boundingBox()).y < page.viewportSize().height);
-        assert.equal((await page.locator(".site-header").boundingBox()).y, 0);
+        // The header leaves on the way down and returns on the way up.
+        const header = page.locator(".site-header");
+        await page.locator(".site-header[data-hidden]").waitFor();
+        await page.waitForTimeout(350);
+        const box = await header.boundingBox();
+        assert(box.y + box.height <= 0.5, width + " header hides");
+        await page.evaluate(() => window.scrollBy(0, -60));
+        await page.locator(".site-header:not([data-hidden])").waitFor();
+        await page.waitForTimeout(350);
+        assert.equal((await header.boundingBox()).y, 0);
       }
       if (route === "/about/" && width <= 1000) {
         const statement = await page.locator(".statement").innerText();
@@ -119,8 +128,16 @@ try {
   await page.waitForURL("**/project/02/?from=ux");
   await page.locator(".back").click();
   await page.waitForURL("**/works/ux/#work-02");
+  await page.setViewportSize({ width: 1920, height: 1080 });
   for (const id of ["01", "02", "03", "04"]) {
     await page.goto(url + "project/" + id + "/");
+    for (const box of await page
+      .locator("#project img")
+      .evaluateAll((all) => all.map((i) => i.getBoundingClientRect().toJSON())))
+      assert(
+        Math.abs(box.x) < 0.5 && Math.abs(box.width - 1920) < 0.5,
+        id + " full-width image",
+      );
     await page.locator("#project img").evaluateAll((images) =>
       Promise.all(
         images.map((i) => {
