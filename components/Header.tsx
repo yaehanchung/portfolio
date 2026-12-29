@@ -20,7 +20,12 @@ export default function Header() {
   const [ko, setKo] = useState(false);
   useEffect(() => followTone(() => header.current), [path]);
   return (
-    <header className="site-header" ref={header}>
+    <header
+      className="site-header"
+      ref={header}
+      // Case studies are dark from the first paint, before any script runs.
+      data-dark={page === "project" ? "" : undefined}
+    >
       <Link href="/" className="wordmark">
         yaehanchung
         <span className="signature">

@@ -28,6 +28,9 @@
 .site-header {
   --nav-muted: #00000094;
 }
+.site-header:has(+ .project) {
+  --nav-under: 27 27 27;
+}
 .site-header[data-dark] {
   --active: #fff;
   --nav-muted: #ffffffa8;

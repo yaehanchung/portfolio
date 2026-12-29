@@ -55,6 +55,15 @@ try {
         assert.match(statement, /확인해 화면을/);
       }
       if (count) assert.equal(await page.locator(".feature").count(), count);
+      if (route.startsWith("/project/")) {
+        assert.equal(
+          await page.evaluate(
+            () => getComputedStyle(document.body).backgroundColor,
+          ),
+          "rgb(27, 27, 27)",
+        );
+        await page.locator(".site-header[data-dark]").waitFor();
+      }
       if (route === "/works/") {
         // Menu text is black on orange and white, and white on dark sections.
         for (const [n, dark] of [false, true, true, false].entries()) {

@@ -1,4 +1,19 @@
 /* Project */
+/* The same dark as the NAVIS section, so its slides blend into the page. */
+body:has(.project) {
+  background: #1b1b1b;
+}
+.project {
+  --ink: #f5f5f7;
+  --active: #fff;
+  --muted: #a1a1a6;
+  --nav-muted: #a1a1a6;
+  --summary-ink: #d2d2d7;
+  --rule: #ffffff24;
+  --slot: #2c2c2e;
+  --focus: #b3a6ff;
+  color: var(--ink);
+}
 .project-name {
   grid-column: 1 / span 7;
 }
