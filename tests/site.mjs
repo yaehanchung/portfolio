@@ -28,6 +28,15 @@ try {
         width + route,
       );
       if (route === "/") {
+        // The header clips, so page overflow alone would miss a cut-off menu.
+        for (const w of [width, 375, 414, 761, 941]) {
+          await page.setViewportSize({ width: w, height: 844 });
+          for (const item of [".contact", ".navigation a:last-child"]) {
+            const box = await page.locator(item).boundingBox();
+            assert(box.x + box.width <= w - 16, `${w} ${item} fits`);
+          }
+        }
+        await page.setViewportSize({ width, height: 844 });
         const footer = page.locator(".site-footer");
         assert((await footer.boundingBox()).y >= page.viewportSize().height);
         await page.evaluate(() =>
@@ -67,6 +76,17 @@ try {
               }),
             ).then((loaded) => loaded.every(Boolean)),
           ),
+        );
+        const language = page.locator(".nav-language button");
+        await language.last().click();
+        assert.equal(
+          await page.locator(".navigation a").first().innerText(),
+          "작업",
+        );
+        await language.first().click();
+        assert.equal(
+          await page.locator(".navigation a").first().innerText(),
+          "Works",
         );
         await page.locator(".contact").click();
         await page.locator("dialog[open]").waitFor();

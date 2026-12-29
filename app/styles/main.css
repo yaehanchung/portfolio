@@ -89,6 +89,11 @@
     width: calc(198.758 * var(--u));
     justify-content: space-between;
   }
+  /* The language buttons take the gap too, so Contact stays on its Figma mark. */
+  .header-actions .nav-language {
+    width: calc(144 * var(--u));
+    margin-right: calc(-84 * var(--u));
+  }
   .contact {
     min-width: calc(80 * var(--u));
     justify-content: space-between;
@@ -101,30 +106,19 @@
   gap: calc(84 * var(--u));
 }
 .nav-language {
-  position: relative;
-  opacity: 0.6;
+  gap: calc(5 * var(--u));
+  color: #767676;
 }
-.nav-language:hover,
-.nav-language:focus-within {
-  opacity: 1;
-}
-.nav-language select {
-  appearance: none;
+.nav-language button {
   padding: 0;
-  width: calc(60 * var(--u));
   font: inherit;
   color: inherit;
   border: 0;
   background: transparent;
   cursor: pointer;
 }
-.nav-language img {
-  position: absolute;
-  right: calc(0.938 * var(--u));
-  bottom: calc(6 * var(--u));
-  transform: rotate(180deg);
-  width: calc(12.1244 * var(--u));
-  pointer-events: none;
+.nav-language button:is([aria-pressed="true"], :hover) {
+  color: var(--active);
 }
 .contact {
   gap: calc(8 * var(--u));
@@ -260,14 +254,18 @@
   }
   .navigation a,
   .contact,
-  .nav-language select {
+  .nav-language button {
     padding-block: 10px;
   }
-  .nav-language img {
-    bottom: 16px;
-  }
   .header-actions {
-    gap: 16px;
+    gap: 12px;
+  }
+  .nav-language {
+    gap: 3px;
+  }
+  /* Room for both languages beside the signature. */
+  .contact img {
+    display: none;
   }
   .site-footer {
     height: clamp(415px, 70vw, 490px);
@@ -321,7 +319,7 @@
 @media (min-width: 375px) and (max-width: 760px) {
   .wordmark .signature {
     display: block;
-    width: clamp(54px, calc(100vw - 320px), 91.758px);
+    width: clamp(44px, calc(100vw - 331px), 91.758px);
     height: auto;
     aspect-ratio: 91.758 / 22.527;
   }
