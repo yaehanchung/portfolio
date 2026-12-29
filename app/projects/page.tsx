@@ -13,7 +13,7 @@ export default function Projects() {
             <p>{p.team}</p>
           </div>
           <div className="resume-body">
-            <p className="resume-context">{p.context}</p>
+            {p.context && <p className="resume-context">{p.context}</p>}
             <h2>{p.title}</h2>
             <p className="resume-role">{p.role}</p>
             <ul>

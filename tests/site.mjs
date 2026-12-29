@@ -58,7 +58,7 @@ try {
       if (count) assert.equal(await page.locator(".feature").count(), count);
       // Projects holds resume text only, never the Works case studies.
       if (route === "/projects/") {
-        assert.equal(await page.locator("main article").count(), 3);
+        assert.equal(await page.locator("main article").count(), 6);
         assert.equal(await page.locator("main :is(img, a)").count(), 0);
       }
       if (route.startsWith("/project/") || route === "/about/") {
