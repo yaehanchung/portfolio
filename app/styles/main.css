@@ -35,7 +35,7 @@
   --active: #fff;
   --nav-muted: #ffffffa8;
 }
-.site-header[data-dark] :is(.signature, .contact) img {
+.site-header[data-dark] .signature img {
   filter: invert(1);
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -90,21 +90,13 @@
     width: calc(198.758 * var(--u));
     justify-content: space-between;
   }
-  /* The language buttons take the gap too, so Contact stays on its Figma mark. */
-  .header-actions .nav-language {
-    width: calc(144 * var(--u));
-    margin-right: calc(-84 * var(--u));
-  }
-  .contact {
-    min-width: calc(80 * var(--u));
-    justify-content: space-between;
-  }
 }
 .navigation:has([aria-current]) a:not([aria-current], :hover, :focus-visible) {
   color: var(--nav-muted);
 }
 .header-actions {
-  gap: calc(84 * var(--u));
+  justify-self: end;
+  gap: calc(50 * var(--u));
 }
 .nav-language {
   gap: calc(5 * var(--u));
@@ -121,11 +113,11 @@
 .nav-language button:is([aria-pressed="true"], :hover) {
   color: var(--active);
 }
+/* Ends on the right margin. The fixed width keeps ENG / KOR still when the
+   label changes language. */
 .contact {
-  gap: calc(8 * var(--u));
-}
-.contact img {
-  width: calc(11 * var(--u));
+  min-width: 3.75em;
+  justify-content: flex-end;
 }
 .header-actions .contact-dialog {
   --active: #000;
@@ -228,10 +220,6 @@
   }
   .nav-language {
     gap: 3px;
-  }
-  /* Room for both languages beside the signature. */
-  .contact img {
-    display: none;
   }
 }
 @media (max-width: 365px) {

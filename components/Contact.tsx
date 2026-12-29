@@ -54,7 +54,7 @@ export default function Contact({
         aria-haspopup="dialog"
         onClick={() => dialog.current?.showModal()}
       >
-        {ko ? "연락처" : "Contact"} <img src={asset("contact.svg")} alt="" />
+        {ko ? "연락처" : "Contact"}
       </button>
       <dialog
         ref={dialog}
