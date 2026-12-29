@@ -6,7 +6,7 @@
   grid-column: 9 / -1;
 }
 .story {
-  padding: clamp(24px, 2.5vw, 48px) 0 clamp(48px, 5vw, 96px);
+  padding: clamp(20px, 1.7vw, 32px) 0 clamp(28px, 2.5vw, 48px);
   border-top: 1px solid var(--rule);
 }
 .story h2 {
@@ -17,11 +17,11 @@
   grid-column: 5 / -1;
 }
 .project {
-  margin-top: clamp(56px, 6vw, 120px);
+  margin-block: clamp(28px, 2.8vw, 54px) clamp(56px, 5vw, 96px);
 }
 .project-intro,
 .missing {
-  margin-block: clamp(38px, 4vw, 78px);
+  margin-block: clamp(20px, 2vw, 38px) clamp(24px, 2.5vw, 48px);
   align-items: start;
 }
 .project-name p,
@@ -41,7 +41,7 @@
   min-height: 1.4em;
 }
 .cover {
-  margin-bottom: clamp(48px, 6vw, 116px);
+  margin-bottom: clamp(28px, 2.8vw, 54px);
 }
 .cover.slot {
   aspect-ratio: 16/8;
@@ -71,6 +71,31 @@ video {
 }
 .paging:not(:empty) {
   border-top: 1px solid var(--rule);
-  margin-top: 64px;
+  margin-top: 40px;
   padding-top: var(--space-24);
+}
+/* Slides run edge to edge and stack without gaps. */
+.project :is(.cover, .gallery) {
+  width: auto;
+  max-width: none;
+  margin-inline: calc(var(--gutter) * -1);
+  border-radius: 0;
+}
+.project .cover {
+  width: calc(100% + var(--gutter) * 2);
+}
+.project .gallery {
+  gap: 0;
+}
+.project .gallery > * {
+  border-radius: 0;
+}
+/* One column here, so the text starts at the same edge as its heading. */
+@media (max-width: 680px) {
+  .story > :is(h2, p, .story-image) {
+    grid-column: 1;
+  }
+  .page-grid.story {
+    row-gap: var(--space-12);
+  }
 }

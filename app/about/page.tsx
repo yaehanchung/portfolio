@@ -1,5 +1,6 @@
 import { asset } from "@/lib/site";
 import BioIndex from "@/components/BioIndex";
+import ResumeProjects from "@/components/ResumeProjects";
 export const metadata = { title: "About" };
 export default function About() {
   return (
@@ -28,23 +29,6 @@ export default function About() {
         <section className="resume" id="experience">
           <h2 lang="en">Work Experiences</h2>
           <div className="entries">
-            <article className="about-entry">
-              <div>
-                <h3>
-                  <a href="https://www.epiclang.cc/">에픽어학원</a>
-                </h3>
-                <p className="about-meta">
-                  <time dateTime="2025-08-02">2025.08.02</time>–
-                  <time dateTime="2025-08-25">08.25</time>
-                </p>
-                <p className="about-role">UX/UI &amp; 콘텐츠 개발 인턴</p>
-                <p>
-                  중등 학습자용 영어 어휘 카드와 학습 콘텐츠를 디자인했습니다.
-                  학생 참여형 이벤트를 기획하고 행사에 맞춰 내부 공간을
-                  재구성했습니다.
-                </p>
-              </div>
-            </article>
             <article className="about-entry">
               <div>
                 <h3>
@@ -82,6 +66,12 @@ export default function About() {
                 </p>
               </div>
             </article>
+          </div>
+        </section>
+        <section className="resume" id="projects">
+          <h2 lang="en">Projects</h2>
+          <div className="entries">
+            <ResumeProjects />
           </div>
         </section>
         <section className="resume" id="education">

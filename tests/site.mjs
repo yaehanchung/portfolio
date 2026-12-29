@@ -28,28 +28,109 @@ try {
         width + route,
       );
       if (route === "/") {
+        // The header clips, so page overflow alone would miss a cut-off menu.
+        for (const w of [width, 375, 414, 761, 941]) {
+          await page.setViewportSize({ width: w, height: 844 });
+          for (const item of [".contact", ".navigation a:last-child"]) {
+            const box = await page.locator(item).boundingBox();
+            assert(box.x + box.width <= w - 16, `${w} ${item} fits`);
+          }
+        }
+        await page.setViewportSize({ width, height: 844 });
         const footer = page.locator(".site-footer");
         assert((await footer.boundingBox()).y >= page.viewportSize().height);
         await page.evaluate(() =>
           window.scrollTo(0, document.body.scrollHeight),
         );
         assert((await footer.boundingBox()).y < page.viewportSize().height);
-        assert.equal((await page.locator(".site-header").boundingBox()).y, 0);
+        assert.equal(
+          (await page.locator(".site-header").boundingBox()).y,
+          0,
+          width + " header stays",
+        );
       }
       if (route === "/about/" && width <= 1000) {
         const statement = await page.locator(".statement").innerText();
         assert.match(statement, /듣고, 반복되는/);
         assert.match(statement, /확인해 화면을/);
       }
-      if (count) assert.equal(await page.locator(".work").count(), count);
+      if (count) assert.equal(await page.locator(".feature").count(), count);
+      if (route === "/about/") {
+        // Six closed projects. Three of them lead to their case study.
+        const projects = page.locator("#projects details");
+        assert.equal(await projects.count(), 6);
+        assert.equal(await page.locator("#projects dl:visible").count(), 0);
+        for (const summary of await projects.locator("summary").all())
+          await summary.click();
+        assert.equal(await page.locator("#projects dl:visible").count(), 6);
+        assert.deepEqual(
+          await projects
+            .locator("a")
+            .evaluateAll((all) => all.map((a) => a.pathname.slice(-12))),
+          ["/project/01/", "/project/02/", "/project/03/"],
+        );
+        assert(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+          width + " open projects fit",
+        );
+      }
+      if (route.startsWith("/project/") || route === "/about/") {
+        assert.equal(
+          await page.evaluate(
+            () => getComputedStyle(document.body).backgroundColor,
+          ),
+          "rgb(27, 27, 27)",
+        );
+        await page.locator(".site-header[data-dark]").waitFor();
+      }
       if (route === "/works/") {
-        assert.equal(await page.locator(".work-row").count(), 6);
-        assert.deepEqual(await page.locator(".filters a").allTextContents(), [
-          "ALL",
-          "UX Research",
-          "GUI",
-          "AI Design",
+        // Menu text is black on orange and white, and white on dark sections.
+        for (const [n, dark] of [false, true, true, false].entries()) {
+          await page
+            .locator(".feature")
+            .nth(n)
+            .evaluate((f) => window.scrollTo(0, f.offsetTop + 10));
+          await page
+            .locator(
+              ".site-header" + (dark ? "[data-dark]" : ":not([data-dark])"),
+            )
+            .waitFor();
+          await page.waitForFunction(
+            (color) =>
+              getComputedStyle(document.querySelector(".site-header .wordmark"))
+                .color === color,
+            dark ? "rgb(255, 255, 255)" : "rgb(0, 0, 0)",
+          );
+        }
+        assert.deepEqual(await page.locator(".feature h2").allTextContents(), [
+          "당근스토어",
+          "NAVIS",
+          "로고스 외국어대학교",
+          "한국투자부동산신탁",
         ]);
+        assert(
+          await page.locator(".feature img").evaluateAll((images) =>
+            Promise.all(
+              images.map((i) => {
+                i.loading = "eager";
+                return i.decode().then(() => i.naturalWidth > 0);
+              }),
+            ).then((loaded) => loaded.every(Boolean)),
+          ),
+        );
+        const language = page.locator(".nav-language select");
+        await language.selectOption("ko");
+        assert.equal(
+          await page.locator(".navigation a").first().innerText(),
+          "작업",
+        );
+        await language.selectOption("en");
+        assert.equal(
+          await page.locator(".navigation a").first().innerText(),
+          "Works",
+        );
         await page.locator(".contact").click();
         await page.locator("dialog[open]").waitFor();
         assert(
@@ -78,49 +159,54 @@ try {
     };
     await page.goto(url);
     await checkBox(".site-header", { height: 60 });
-    for (const [n, x] of [972, 1070, 1173, 1284].entries())
+    for (const [n, x] of [972, 1070, 1173].entries())
       await checkBox(`.navigation a:nth-child(${n + 1})`, { x });
-    await checkBox(".contact", { x: 1694 });
-    await checkBox(".site-footer", { y: 1080, height: 700 });
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await checkBox(".site-footer", { y: 380 });
+    // Contact ends on the right margin, in both languages.
+    const actions = [];
+    for (const value of ["ko", "en"]) {
+      await page.locator(".nav-language select").selectOption(value);
+      const contact = await page.locator(".contact").boundingBox();
+      assert(Math.abs(contact.x + contact.width - 1820 * scale) < 1.5);
+      actions.push((await page.locator(".nav-language").boundingBox()).x);
+    }
+    assert(Math.abs(actions[0] - actions[1]) < 1, "language dropdown stays");
+    await checkBox(".site-footer", { y: 1080 });
     await page.locator(".navigation a").first().click();
-    await page.locator(".work-list").waitFor();
-    const preview = { x: 825.1, y: 245.56, width: 419, height: 260 };
-    await checkBox(".works-index h1", { x: 825.1, y: 120.56, height: 95 });
-    await checkBox(".works-index .filters", { x: 1261.1, y: 179.07 });
-    await checkBox(".work-preview", preview);
-    await checkBox(".work-list", {
-      x: 1321,
-      y: 245.56,
-      width: 499.86,
-      height: 442,
-    });
-    await page.locator("#work-04").hover();
-    await checkBox(".work-preview img", preview);
-    await checkBox(".work-wall", { x: 0, y: 60, width: 765, height: 1020 });
-    assert(await page.locator(".wall-card[data-active]").count());
+    await page.locator(".works-page").waitFor();
+    // Each project fills the full width of the window.
+    for (const box of await page
+      .locator(".feature")
+      .evaluateAll((all) => all.map((f) => f.getBoundingClientRect().toJSON())))
+      assert(
+        box.x === 0 && Math.abs(box.width - width) < 1,
+        width + " feature",
+      );
   }
-  await page.setViewportSize({ width: 1920, height: 1080 });
-  // A wall card opens its project and lights up the matching row. Follow the
-  // pointer position, since the cards are tilted and moving.
-  await page.goto(url + "works/ai/");
-  await page.locator(".work-wall").waitFor();
-  await page.mouse.move(380, 500);
-  await page.locator("#work-03[data-active]").waitFor();
-  await page.mouse.click(380, 500);
-  await page.waitForURL("**/project/03/?from=ai");
+  // Clicking the middle of any section, image included, opens its project.
+  for (const id of ["01", "02", "03", "04"]) {
+    await page.goto(url + "works/");
+    await page.locator("#work-" + id).click();
+    await page.waitForURL("**/project/" + id + "/");
+  }
   await page.goto(url + "works/branding/");
-  assert.equal(await page.locator(".work-wall").count(), 0);
+  assert.equal(await page.locator(".feature").count(), 0);
   await page.goto(url + "works/ux/");
-  await page.locator(".work").first().click();
+  await page.locator(".feature").first().click();
   await page.locator(".back").waitFor();
   await page.locator(".paging a").last().click();
   await page.waitForURL("**/project/02/?from=ux");
   await page.locator(".back").click();
   await page.waitForURL("**/works/ux/#work-02");
+  await page.setViewportSize({ width: 1920, height: 1080 });
   for (const id of ["01", "02", "03", "04"]) {
     await page.goto(url + "project/" + id + "/");
+    for (const box of await page
+      .locator("#project img")
+      .evaluateAll((all) => all.map((i) => i.getBoundingClientRect().toJSON())))
+      assert(
+        Math.abs(box.x) < 0.5 && Math.abs(box.width - 1920) < 0.5,
+        id + " full-width image",
+      );
     await page.locator("#project img").evaluateAll((images) =>
       Promise.all(
         images.map((i) => {

@@ -12,12 +12,15 @@ Node.js 24에서 처음에는 `npm ci`, 이후에는 `npm run dev`로 실행합�
 
 ## 수정 위치
 
-- 프로젝트 목록과 상세는 content/projects.json의 배열 순서를 따릅니다. 항목 하나를 복제하고 고유한 영문 또는 숫자 id를 지정합니다. categories에는 UX, AI, Motion Design, Graphic Design, Fine Arts 중 해당 값을 넣습니다.
+- About의 Projects 목록은 content/resume-projects.json에서 고칩니다. 접힌 상태에는 title, period, role, line이, 펼치면 data, work, result가 보입니다. caseStudy에 상세 페이지 id를 넣으면 "자세히 보기" 링크가 생깁니다.
+- Gallery와 상세 페이지는 content/projects.json의 배열 순서를 따릅니다. 항목 하나를 복제하고 고유한 영문 또는 숫자 id를 지정합니다. categories에는 UX, AI, Motion Design, Graphic Design, Fine Arts 중 해당 값을 넣습니다.
 - 파일은 public 아래에 넣고 public을 제외한 경로를 기록합니다. thumbnail을 생략하면 cover가 쓰입니다. media 항목은 image(src, alt), video(src, poster), pdf(src, title)를 지원합니다.
-- Works 왼쪽 카드 벽은 content/wall.json의 순서를 따릅니다. 한 프로젝트에 카드를 여러 장 둘 수 있고, 이미지는 public/wall에 가로 720px WebP로 넣습니다. src가 없는 카드는 "이미지 준비 중"으로 표시됩니다.
+- Works 페이지는 content/works.json의 순서를 따릅니다. feature가 있는 항목만 화면에 나오며, 배경색(background), 글자색(ink), 한 줄 소개(line), 이미지(image)를 여기서 고칩니다. 이미지는 public/works에 배경을 지운 WebP로 넣습니다. HOP IN과 DOTS는 이미지와 상세 페이지가 준비되면 feature를 추가합니다.
 - About 본문은 app/about/page.tsx, 목차는 components/BioIndex.tsx에서 수정합니다.
 - 공통 메뉴와 연락처는 components/Header.tsx와 components/Contact.tsx, 포인터 효과는 lib/bloom.ts에서 관리합니다.
 - 공통 색상과 그리드는 app/tokens.css, 레이아웃과 반응형 규칙은 app/globals.css에 있습니다.
+- 이전 Works의 카드 벽(components/WorkWall.tsx, content/wall.json, app/styles/wall.css, public/wall)은 지금 쓰지 않지만 보관합니다.
+- 디자인용 AI 스킬은 .claude/skills에 있고 .agents/skills가 같은 폴더를 가리킵니다. 언제 쓰는지는 AGENTS.md, 출처와 버전은 .claude/skills/SOURCES.md에 있습니다.
 
 ## GitHub Pages
 

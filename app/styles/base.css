@@ -24,6 +24,24 @@ a {
   text-decoration: none;
 }
 
+/* Dark pages: case studies and About. The same dark as the NAVIS section in
+   Works, so its slides blend into the page. Header.tsx lists these pages too. */
+body:has(:is(.project, .about)) {
+  background: #1b1b1b;
+}
+:is(.project, .about) {
+  --paper: #1b1b1b;
+  --ink: #f5f5f7;
+  --active: #fff;
+  --muted: #a1a1a6;
+  --nav-muted: #a1a1a6;
+  --summary-ink: #d2d2d7;
+  --rule: #ffffff24;
+  --slot: #2c2c2e;
+  --focus: #b3a6ff;
+  color: var(--ink);
+}
+
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 5px;

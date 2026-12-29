@@ -1,10 +1,83 @@
 [
   {
+    "id": "01",
+    "title": "당근스토어 탐색 UX 제안",
+    "subtitle": "사용성 테스트 데이터 기반 UX 솔루션 제안",
+    "type": "UX 프로젝트",
+    "tags": ["research", "gui"],
+    "feature": {
+      "name": "당근스토어",
+      "line": "상품을 하나씩 열어보지 않고도 고를 수 있게.",
+      "background": "#ff6600",
+      "ink": "#1d1d1f",
+      "image": "works/01.webp",
+      "alt": "당근스토어 사진 후기 정렬 화면을 든 손",
+      "width": 830,
+      "height": 770,
+      "maxWidth": 780,
+      "flush": true,
+      "fade": false
+    }
+  },
+  {
+    "id": "02",
+    "title": "NAVIS AI",
+    "subtitle": "초보 투자자를 위한 AI 주식 정보 서비스",
+    "type": "UX 프로젝트",
+    "tags": ["research", "gui"],
+    "feature": {
+      "name": "NAVIS",
+      "line": "출처를 고르고, 관점을 비교하고, 스스로 판단하는 투자 정보.",
+      "background": "#1b1b1b",
+      "ink": "#ffffff",
+      "image": "works/02.webp",
+      "alt": "NAVIS 투자 정보 대시보드가 켜진 모니터",
+      "width": 790,
+      "height": 710,
+      "maxWidth": 790,
+      "flush": false,
+      "fade": true
+    }
+  },
+  {
+    "id": "03",
+    "title": "로고스 외국어대학교",
+    "subtitle": "대학교 행정 업무 통합 출력 시스템 개발",
+    "type": "AI 프로젝트",
+    "tags": ["ai"],
+    "feature": {
+      "name": "로고스 외국어대학교",
+      "line": "엑셀 명단 하나로, 공식 서류를 한 번에.",
+      "background": "#174388",
+      "ink": "#ffffff",
+      "image": "works/03.webp",
+      "alt": "증명서 출력 시스템이 켜진 모니터",
+      "width": 860,
+      "height": 650,
+      "maxWidth": 860,
+      "flush": true,
+      "fade": false
+    }
+  },
+  {
     "id": "04",
     "title": "한국투자부동산신탁",
     "subtitle": "웹 아이콘 디자인",
     "type": "기업 프로젝트",
-    "tags": ["gui"]
+    "tags": ["gui"],
+    "feature": {
+      "name": "한국투자부동산신탁",
+      "line": "복잡한 신탁 구조를 한눈에 구별하는 아이콘.",
+      "background": "#ffffff",
+      "ink": "#1d1d1f",
+      "image": "works/04.webp",
+      "alt": "신탁 사업 구조도와 아이콘이 적용된 웹사이트",
+      "width": 1100,
+      "height": 904,
+      "maxWidth": 920,
+      "flush": false,
+      "fade": false
+    }
   },
   {
     "id": "hop-in",
@@ -19,26 +92,5 @@
     "subtitle": "외래환자 공간 UX 서비스",
     "type": "UX 프로젝트",
     "tags": ["research"]
-  },
-  {
-    "id": "02",
-    "title": "NAVIS AI",
-    "subtitle": "초보 투자자를 위한 AI 주식 정보 서비스",
-    "type": "UX 프로젝트",
-    "tags": ["research", "gui"]
-  },
-  {
-    "id": "03",
-    "title": "로고스 외국어대학교",
-    "subtitle": "대학교 행정 업무 통합 출력 시스템 개발",
-    "type": "AI 프로젝트",
-    "tags": ["ai"]
-  },
-  {
-    "id": "01",
-    "title": "당근스토어 탐색 UX 제안",
-    "subtitle": "사용성 테스트 데이터 기반 UX 솔루션 제안",
-    "type": "UX 프로젝트",
-    "tags": ["research", "gui"]
   }
 ]
