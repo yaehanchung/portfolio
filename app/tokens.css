@@ -34,8 +34,7 @@
   --space-32: 32px;
   --space-48: 48px;
   --nav-muted: #767676;
-  --nav-glass: #ffffff1a;
-  --nav-blur: blur(5px);
+  --nav-blur: blur(16px);
   --radius-media: 12px;
   --active: #000;
   --leading-body: 1.65;

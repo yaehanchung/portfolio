@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { followTone } from "@/lib/nav-tone";
 import { asset } from "@/lib/site";
 import Contact from "./Contact";
 
@@ -13,24 +14,13 @@ const links = [
 ] as const;
 
 export default function Header() {
-  const page = usePathname().split("/")[1];
+  const path = usePathname();
+  const page = path.split("/")[1];
+  const header = useRef<HTMLElement>(null);
   const [ko, setKo] = useState(false);
-  const [hidden, setHidden] = useState(false);
-  // Scrolling down hides the header, scrolling up brings it back.
-  useEffect(() => {
-    let last = window.scrollY;
-    const onScroll = () => {
-      const y = Math.max(0, window.scrollY);
-      // Ignore tiny moves, such as a resting finger.
-      if (y > 0 && Math.abs(y - last) < 6) return;
-      setHidden(y > last && y > 80);
-      last = y;
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  useEffect(() => followTone(() => header.current), [path]);
   return (
-    <header className="site-header" data-hidden={hidden || undefined}>
+    <header className="site-header" ref={header}>
       <Link href="/" className="wordmark">
         yaehanchung
         <span className="signature">
@@ -38,12 +28,12 @@ export default function Header() {
         </span>
       </Link>
       <nav className="navigation" aria-label="Main navigation">
-        {links.map(([path, en, kr]) => (
+        {links.map(([slug, en, kr]) => (
           <Link
-            key={path}
-            href={"/" + path + "/"}
+            key={slug}
+            href={"/" + slug + "/"}
             aria-current={
-              page === path || (page === "project" && path === "works")
+              page === slug || (page === "project" && slug === "works")
                 ? "page"
                 : undefined
             }

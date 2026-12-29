@@ -5,13 +5,6 @@
   line-height: 1.5;
   word-break: keep-all;
 }
-/* The shared header is almost clear. Here it passes over dark and orange
-   sections, so it turns solid to stay readable. */
-.site-header:has(+ .works-page) {
-  background: var(--paper);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
 .works-intro {
   padding: clamp(80px, 10vw, 168px) var(--gutter) clamp(80px, 10vw, 160px);
   text-align: center;

@@ -43,16 +43,11 @@ try {
           window.scrollTo(0, document.body.scrollHeight),
         );
         assert((await footer.boundingBox()).y < page.viewportSize().height);
-        // The header leaves on the way down and returns on the way up.
-        const header = page.locator(".site-header");
-        await page.locator(".site-header[data-hidden]").waitFor();
-        await page.waitForTimeout(350);
-        const box = await header.boundingBox();
-        assert(box.y + box.height <= 0.5, width + " header hides");
-        await page.evaluate(() => window.scrollBy(0, -60));
-        await page.locator(".site-header:not([data-hidden])").waitFor();
-        await page.waitForTimeout(350);
-        assert.equal((await header.boundingBox()).y, 0);
+        assert.equal(
+          (await page.locator(".site-header").boundingBox()).y,
+          0,
+          width + " header stays",
+        );
       }
       if (route === "/about/" && width <= 1000) {
         const statement = await page.locator(".statement").innerText();
@@ -61,6 +56,24 @@ try {
       }
       if (count) assert.equal(await page.locator(".feature").count(), count);
       if (route === "/works/") {
+        // Menu text is black on orange and white, and white on dark sections.
+        for (const [n, dark] of [false, true, true, false].entries()) {
+          await page
+            .locator(".feature")
+            .nth(n)
+            .evaluate((f) => window.scrollTo(0, f.offsetTop + 10));
+          await page
+            .locator(
+              ".site-header" + (dark ? "[data-dark]" : ":not([data-dark])"),
+            )
+            .waitFor();
+          await page.waitForFunction(
+            (color) =>
+              getComputedStyle(document.querySelector(".site-header .wordmark"))
+                .color === color,
+            dark ? "rgb(255, 255, 255)" : "rgb(0, 0, 0)",
+          );
+        }
         assert.deepEqual(await page.locator(".feature h2").allTextContents(), [
           "당근스토어",
           "NAVIS",

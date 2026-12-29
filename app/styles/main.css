@@ -9,7 +9,7 @@
   top: 0;
   z-index: 2;
   overflow: clip;
-  background: var(--nav-glass);
+  background: rgb(var(--nav-under, 255 255 255) / 0.8);
   -webkit-backdrop-filter: var(--nav-blur);
   backdrop-filter: var(--nav-blur);
   display: grid;
@@ -24,13 +24,22 @@
   white-space: nowrap;
 }
 
-/* Keyboard focus inside the header always brings it back. */
-.site-header[data-hidden]:not(:has(:focus-visible)) {
-  transform: translateY(-100%);
+/* lib/nav-tone.ts sets the colour under the header and data-dark. */
+.site-header {
+  --nav-muted: #00000094;
+}
+.site-header[data-dark] {
+  --active: #fff;
+  --nav-muted: #ffffffa8;
+}
+.site-header[data-dark] :is(.signature, .contact) img {
+  filter: invert(1);
 }
 @media (prefers-reduced-motion: no-preference) {
   .site-header {
-    transition: transform 280ms cubic-bezier(0.32, 0.72, 0, 1);
+    transition:
+      background-color 200ms,
+      color 200ms;
   }
 }
 
@@ -89,14 +98,14 @@
   }
 }
 .navigation:has([aria-current]) a:not([aria-current], :hover, :focus-visible) {
-  color: #999;
+  color: var(--nav-muted);
 }
 .header-actions {
   gap: calc(84 * var(--u));
 }
 .nav-language {
   gap: calc(5 * var(--u));
-  color: #767676;
+  color: var(--nav-muted);
 }
 .nav-language button {
   padding: 0;
@@ -116,6 +125,7 @@
   width: calc(11 * var(--u));
 }
 .header-actions .contact-dialog {
+  --active: #000;
   white-space: normal;
   font: 400 1rem/1.4 var(--font);
 }
